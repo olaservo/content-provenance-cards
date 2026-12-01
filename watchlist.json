@@ -74,5 +74,12 @@
   "name": "MCP Security Interest Group",
   "news": "https://modelcontextprotocol.io/community/interest-groups/security",
   "note": "First stop for MCP security topics, routing each to an owning group. A card until 2026-11-24, removed because it routes no provenance or attribution work yet"
+ },
+ {
+  "id": "ai-registry",
+  "name": "AI Registry (Atlan)",
+  "news": "https://github.com/atlanai/ai-registry/releases",
+  "feed": "https://github.com/atlanai/ai-registry/releases.atom",
+  "note": "Apache 2.0 spec for registries of skills, agents and MCP servers, with content digests and a source field. Proposed to AAIF 2026-11-27 (aaif/project-proposals#75). Not a card until it is accepted or adopted beyond Atlan"
  }
 ]

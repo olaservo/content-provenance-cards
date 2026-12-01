@@ -4,12 +4,12 @@ aliases: [server.json, Registry WG]
 type: project
 website: https://modelcontextprotocol.io/registry/about
 part_of: "[[mcp]]"
-status: In preview since 2025-09-08; registry release v1.8.16 dated 2026-11-23
+status: In preview since 2025-09-08; registry release v1.8.21 dated 2026-11-27
 contribute: "[registry issues](https://github.com/modelcontextprotocol/registry/issues), [Registry WG charter](https://modelcontextprotocol.io/community/working-groups/registry)"
 discussion: "[Discord #registry-dev](https://discord.gg/modelcontextprotocol), [registry discussions](https://github.com/modelcontextprotocol/registry/discussions)"
 meetings: "[community calendar: registry-dev](https://meet.modelcontextprotocol.io/tag/registry-dev)"
 tags: [type/project, venue/mcp, layer/identity, topic/discovery, topic/quality]
-updated: 2026-11-24
+updated: 2026-12-01
 ---
 The official metadata catalog for publicly accessible MCP servers, run by the MCP Registry Working Group. Each entry is a `server.json` with the server's name, where to find it and how to run it.
 
@@ -28,6 +28,8 @@ The official metadata catalog for publicly accessible MCP servers, run by the MC
 
 ## In use
 - [registry.modelcontextprotocol.io](https://registry.modelcontextprotocol.io) is live and in preview (responding 2026-11-16).
+- [goose v1.61.0](https://github.com/aaif-goose/goose/releases/tag/v1.61.0) (2026-11-25) imports a `server.json` into its configuration.
 
 ## History
+- 2026-11-27: Nine security advisories published for issues already fixed, including one where control of an organization's GitHub Pages site could grant publishing rights for its namespace ([GHSA-6whf-f7gm-x9cg](https://github.com/modelcontextprotocol/registry/security/advisories/GHSA-6whf-f7gm-x9cg)) and one where a listing could block another publisher from listing the same remote endpoint ([GHSA-hmqx-f27x-7xgw](https://github.com/modelcontextprotocol/registry/security/advisories/GHSA-hmqx-f27x-7xgw)).
 - 2025-09-08: Launched in preview.
