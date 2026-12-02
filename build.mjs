@@ -429,6 +429,7 @@ const matchesMd = (href) =>
 
 // smoke/questions.json lists questions the guide should be able to answer, with the cards or pairs a good answer names.
 // A "match" question expects pairs that are still unconnected. It fails when a source turns up and the link moves out of Compare.
+// With "every_pair": true it lists every unconnected pair, so any of them is a right answer, and the build warns about a pair it misses.
 const smokeFile = join(root, "smoke", "questions.json");
 if (existsSync(smokeFile)) {
   const isMatch = (x, y) => matches.some(([a, o]) => (a.id === x && o.id === y) || (a.id === y && o.id === x));
@@ -437,6 +438,12 @@ if (existsSync(smokeFile)) {
   for (const q of questions) {
     for (const id of [...(q.cards || []), ...(q.pairs || []).flat()]) if (!ids.has(id)) (bad++, console.warn(`smoke ${q.id}: no card ${id}`));
     for (const [x, y] of q.pairs || []) if (ids.has(x) && ids.has(y) && !isMatch(x, y)) (bad++, console.warn(`smoke ${q.id}: ${x} and ${y} are no longer an unconnected pair`));
+    if (q.every_pair) {
+      for (const [a, o] of matches) {
+        const listed = q.pairs.some(([x, y]) => (x === a.id && y === o.id) || (x === o.id && y === a.id));
+        if (!listed) (bad++, console.warn(`smoke ${q.id}: unconnected pair ${a.id} and ${o.id} is not listed`));
+      }
+    }
   }
   console.log(`smoke: ${questions.length} questions, ${bad} problems`);
 }
