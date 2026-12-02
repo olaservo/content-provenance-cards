@@ -61,7 +61,7 @@
   main.graph { grid-template-columns: 1fr minmax(280px, 440px); }
   main.graph #list { display: none; }
   #list { border-right: 1px solid var(--line); overflow-y: auto; }
-  .item { padding: 10px 16px; border-bottom: 1px solid var(--line); cursor: pointer; }
+  .item { padding: 10px 16px; border-bottom: 1px solid var(--line); cursor: pointer; overflow-wrap: anywhere; }
   .item:hover { background: var(--chip); }
   .item.sel { background: var(--sel); box-shadow: inset 3px 0 0 var(--accent); }
   .item .n { font-weight: 600; }
@@ -118,8 +118,8 @@
     .hint { display: none; }
     #detail { padding: 16px; }
   }
-  /* Vectorheart, an opt-in theme on the Theme button. Flat fins, a reversed selected row and a fixed track per layer in the list. */
-  .lines { display: none; }
+  /* Vectorheart, an opt-in theme on the Theme button. An ink header with one mark, a reversed selected row and a fixed track per layer in the list. */
+  .lines, #mark { display: none; }
   @keyframes vh-settle { from { transform: translateX(-16px); opacity: 0; } }
   :root[data-theme="vectorheart"] {
     color-scheme: light;
@@ -139,22 +139,14 @@
     :focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
     header :focus-visible { outline-color: var(--pulse); }
 
-    header { background: var(--ink); border-bottom: 0; padding: 0 16px 10px; }
-    header h1 {
-      position: relative; overflow: hidden; flex: 1 0 100%; margin: 0 -16px 2px; padding: 30px 16px 16px;
-      font: 900 clamp(19px, 2.1vw, 30px)/1.08 var(--display); letter-spacing: -.01em; color: var(--ink);
-      background:
-        repeating-linear-gradient(90deg, var(--ink) 0 2px, transparent 2px 90px) 16px 8px / 100% 11px no-repeat,
-        repeating-linear-gradient(90deg, var(--ink) 0 1px, transparent 1px 18px) 16px 8px / 100% 6px no-repeat,
-        var(--signal);
-    }
-    header h1::after {
-      content: ""; position: absolute; inset: 0 0 0 auto; width: 40%; pointer-events: none;
-      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 918 442'%3E%3Cpath fill='%23eeede4' d='M-80 385 115 239 335 207 669 65 497 207 285 264Z'/%3E%3Cpath fill='%23161921' d='M-60 407 206 266 482 222 870 39 571 237 294 289ZM15 418 318 296 560 263 752 169 599 281 381 306Z'/%3E%3Cpath fill='%23eeede4' d='M233 354 554 292 895 133 650 279 478 321Z'/%3E%3Cpath fill='%23161921' d='M470 340 662 287 969 151 760 270Z'/%3E%3C/svg%3E") right -5% top -18px / 105% auto no-repeat;
-    }
-    header h1 a { position: relative; z-index: 1; display: block; max-width: 58%; }
-    header h1 a:hover { color: inherit; text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 4px; }
-    header h1 .sub { font: 13px/1.4 var(--mono); letter-spacing: 0; color: var(--ink); margin-top: 6px; }
+    header { position: relative; background: var(--ink); border-top: 4px solid var(--signal); border-bottom: 0; padding: 0 16px 10px; }
+    header h1 { flex: 1 0 100%; margin: 0; padding: 16px 0 8px; font: 900 clamp(17px, 1.5vw, 21px)/1.15 var(--display); color: var(--paper); }
+    header h1 a { display: block; max-width: calc(100% - min(486px, 36vw) - 32px); }
+    header h1 a:hover { color: inherit; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+    header h1 .sub { font: 12px/1.4 var(--mono); color: var(--ice); margin-top: 5px; }
+    /* The header mark: a column per card and a row per layer, with the open card's column lit. */
+    #mark { display: block; position: absolute; right: 16px; top: 16px; width: min(486px, 36vw); height: auto; pointer-events: none; fill: #363c50; }
+    #mark .on { fill: var(--signal); }
     header label { color: var(--paper); }
     .vbtn { border-radius: 0; background: transparent; border-color: var(--paper); color: var(--paper); font: 12px/1.5 var(--mono); text-transform: uppercase; letter-spacing: .08em; padding: 5px 12px; }
     .vbtn:hover { background: var(--paper); color: var(--ink); }
@@ -173,7 +165,7 @@
     .chip i { width: 10px; }
     #detail .chip { background: var(--ice); }
 
-    #list { background: var(--ice); border-right: 2px solid var(--ink); scrollbar-color: var(--ink) var(--ice); }
+    #list { background: var(--ice); border-right: 2px solid var(--ink); scrollbar-color: var(--ink) var(--ice); scrollbar-width: thin; }
     .item { position: relative; background: var(--paper); border-bottom: 2px solid var(--ice); padding: 9px 32px 9px 62px; }
     .item:hover { background: var(--paper); box-shadow: inset -6px 0 0 var(--ink); }
     .item:hover .n { text-decoration: underline; }
@@ -188,7 +180,7 @@
     .lines i { width: 4px; background: #dedcd1; }
     .item.sel .lines i { background: #2b2f3b; }
 
-    #detail { background: var(--paper); padding: 22px 28px 28px; scrollbar-color: var(--ink) var(--paper); }
+    #detail { background: var(--paper); padding: 22px 28px 28px; scrollbar-color: var(--ink) var(--paper); scrollbar-width: thin; }
     #detail > *, .intro > * { max-width: 680px; }
     #detail h2 { font: 900 clamp(24px, 2.6vw, 38px)/1.05 var(--display); letter-spacing: -.015em; margin-bottom: 10px; }
     #detail h3 { font: 700 12px/1.4 var(--mono); letter-spacing: .12em; color: var(--ink); border-top: 2px solid var(--ink); padding-top: 8px; margin: 26px 0 8px; }
@@ -209,7 +201,7 @@
 
     @media (prefers-reduced-motion: no-preference) { #detail h2 { animation: vh-settle .2s cubic-bezier(.2, .7, .2, 1); } }
     @media (max-width: 960px) {
-      header h1::after { display: none; }
+      #mark { display: none; }
       header h1 a { max-width: none; }
     }
     @media (max-width: 720px) {
@@ -234,6 +226,7 @@ try {
   <input type="search" id="q" placeholder="Search names, aliases, topics">
   <label id="privwrap" hidden><input type="checkbox" id="priv"> private notes</label>
   <button class="vbtn" id="theme" title="Colour theme">Theme: Auto</button>
+  <svg id="mark" aria-hidden="true"></svg>
 </header>
 <noscript><p style="padding: 0 16px">This explorer needs JavaScript. The same cards are available as <a href="cards/">plain pages</a>, <a href="cards.md">Markdown</a> and <a href="cards.json">JSON</a>.</p></noscript>
 <div class="filters" id="filters"></div>
@@ -339,9 +332,18 @@ function lines(c) {
   return `<span class="lines" aria-hidden="true">${LAYERS.map(l => c.tags.includes("layer/" + l) ? `<i style="background:var(--l-${l})" title="${l}"></i>` : "<i></i>").join("")}</span>`;
 }
 
+// The Vectorheart header mark: a column per card, a block for each of its layers.
+function renderMark(sel) {
+  $("mark").setAttribute("viewBox", `0 0 ${cards.length * 6} ${LAYERS.length * 6}`);
+  $("mark").innerHTML = cards.map((c, x) => {
+    return `<g${c.id === sel ? ' class="on"' : ""}>${LAYERS.map((l, y) => c.tags.includes("layer/" + l) ? `<rect x="${x * 6}" y="${y * 6}" width="6" height="6"/>` : "").join("")}</g>`;
+  }).join("");
+}
+
 function renderList() {
   const sel = selected();
   const v = visible();
+  renderMark(sel);
   $("list").innerHTML = v.map(c => `<div class="item${c.id === sel ? " sel" : ""}" data-id="${c.id}">${lines(c)}<div class="n">${esc(c.name)}</div><div class="t">${esc(c.type)}${c.status ? " · " + esc(c.status) : ""}</div></div>`).join("") || `<div class="item t">No matches</div>`;
   const el = $("list").querySelector(".item.sel");
   if (el) el.scrollIntoView({ block: "nearest" });
