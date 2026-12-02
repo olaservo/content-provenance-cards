@@ -13,6 +13,8 @@ Changes to the cards and the explorer, newest first. Dates are when the change w
 - [[ucp]] records nominations for APAC, EMEA and LATAM regional working groups, and drops the passed 2026-11-27 deadline from its status.
 - [[mpp]] gives the IETF 127 hand count on adopting the 402 draft, as [[x402]] already did.
 - Atlan's ai-registry is on the watch list.
+- [[iptc]] records the Atomic News Working Group, which IPTC members voted to establish on 2026-10-21 to create a standard for machine-readable news built from atoms that each carry their own source and attribution.
+- [[spur-coalition]] published a position paper on 2026-11-27 saying that AI systems retrieving publisher content must respect the publisher's machine-use controls whoever initiated the request, and its status and History say so.
 
 ## 2026-11-27
 
