@@ -8,6 +8,8 @@ This field guide is an early alpha, shared for feedback, and these are one perso
 
 To read the guide, browse https://www.olahungerford.com/content-provenance/.
 
+The explorer has an optional Vectorheart theme, in a late-1990s vector style: click the three-bar mark under the footer, or add `?theme=vectorheart` to the address.
+
 To ask an agent about it, install the plugin locally from GitHub. It adds a read-only MCP server that serves the skills below. The plugin comes in Claude Code's plugin format and in the portable [Agent Plugins](https://agent-plugins.org/) format, which the [compatible clients](https://agent-plugins.org/compatible-clients) load.
 
 In Claude Code:
