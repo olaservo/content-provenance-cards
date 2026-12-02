@@ -169,8 +169,21 @@ for (const c of cards) {
   if (newest.slice(0, n) > inStatus.slice(0, n)) console.warn(`status of ${c.id} stops at ${inStatus} but its history goes to ${newest}`);
 }
 
+// The plugin version is the newest date in the cards or the changelog, then the number of commits on the branch: 2026.11.17+19.
+// Codex and Claude Code keep an installed copy until the version string changes, and two publishes can share a date.
+// The explorer and the site footers show it too.
+const newestDate = [
+  ...cards.map((c) => c.updated).filter(Boolean),
+  ...[...readFileSync(join(root, "CHANGELOG.md"), "utf8").matchAll(/^## (\d{4}-\d{2}-\d{2})\r?$/gm)].map((m) => m[1]),
+].sort().pop();
+let commits = "";
+try {
+  commits = "+" + execSync("git rev-list --count HEAD", { cwd: root, stdio: ["ignore", "pipe", "ignore"] }).toString().trim();
+} catch {}
+const version = newestDate ? newestDate.split("-").map(Number).join(".") + commits : "";
+
 const vocab = JSON.parse(readFileSync(join(root, "vocab.json"), "utf8"));
-writeFileSync(join(root, "ui", "data.js"), `window.CARDS = ${JSON.stringify(cards, null, 1)};\nwindow.VOCAB = ${JSON.stringify(vocab, null, 1)};\n`);
+writeFileSync(join(root, "ui", "data.js"), `window.CARDS = ${JSON.stringify(cards, null, 1)};\nwindow.VOCAB = ${JSON.stringify(vocab, null, 1)};\nwindow.VERSION = ${JSON.stringify(version)};\n`);
 console.log(`${cards.length} cards -> ui/data.js` + (hidden.size ? ` (left out: ${[...hidden.keys()].join(", ")})` : ""));
 
 const priv = {};
@@ -666,7 +679,7 @@ The MCP server also installs as a plugin in the Agent Plugins layout. The steps 
 <body>
 <nav><a href="${SITE}">${esc(TITLE)}</a> · <a href="${SITE}cards/">All cards</a> · <a href="${SITE}updates.md">Updates</a></nav>
 ${body}
-<footer>Compiled by <a href="https://www.olahungerford.com/about/">Ola Hungerford</a>${asOf ? ", as of " + asOf : ""}. ${esc(caveat)} Cards under <a rel="license" href="${LICENCE}">CC BY 4.0</a>. Also as <a href="${SITE}${alternate}">Markdown</a>. Source on <a href="${REPO}">GitHub</a>.</footer>
+<footer>Compiled by <a href="https://www.olahungerford.com/about/">Ola Hungerford</a>${asOf ? ", as of " + asOf : ""}${version ? `, version <a href="${REPO}/releases">${version}</a>` : ""}. ${esc(caveat)} Cards under <a rel="license" href="${LICENCE}">CC BY 4.0</a>. Also as <a href="${SITE}${alternate}">Markdown</a>. Source on <a href="${REPO}">GitHub</a>.</footer>
 </body>
 </html>
 `;
@@ -765,16 +778,9 @@ ${[loc("", asOf), loc("cards/", asOf), ...cards.map((c) => loc("cards/" + c.id, 
 
   // The plugin: the MCP endpoint in the Agent Plugins layout (plugin.json, mcp.json). The endpoint serves the skills.
   // Claude Code reads .claude-plugin/plugin.json and .mcp.json, so the package carries those as well.
-  // The version is the newest date in the cards or the changelog, then the number of commits on the branch: 2026.11.17+19.
-  // Codex and Claude Code keep an installed copy until the version string changes, and two publishes can share a date.
-  const newest = [asOf, ...[...changelogSrc.matchAll(/^## (\d{4}-\d{2}-\d{2})$/gm)].map((m) => m[1])].sort().pop();
-  let commits = "";
-  try {
-    commits = "+" + execSync("git rev-list --count HEAD", { cwd: root, stdio: ["ignore", "pipe", "ignore"] }).toString().trim();
-  } catch {}
   const about = {
     name: READER,
-    version: newest.split("-").map(Number).join(".") + commits,
+    version,
     description: "Cards for the standards bodies, working groups, specifications and proposals on content provenance, access, licensing, attribution and payment for AI systems. A read-only MCP server that serves skills for reading, contributing, reviewing and feedback.",
     author: { name: "Ola Hungerford", url: "https://www.olahungerford.com/about/" },
     homepage: SITE,

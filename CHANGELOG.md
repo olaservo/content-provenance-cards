@@ -4,6 +4,7 @@ Changes to the cards and the explorer, newest first. Dates are when the change w
 
 ## 2026-12-01
 
+- The explorer and site footers give the plugin version after the as-of date, linked to the releases page. The guide's subtitle sits on its own line under the title.
 - New card: [[oidf-aauth-wg]], the OpenID Foundation working group on agent identity and acting for a person, launched 2026-11-24. [[ietf-web-bot-auth]] links to it.
 - [[mcp-skills-extension]] lists Claude and Claude Code (public beta from 2026-11-24), GitHub MCP Server, Context7 and agentgateway v1.8.0 under In use.
 - [[mcp-enterprise-managed-authorization]] records AWS Sign-In supporting it for AWS MCP Server from 2026-11-25.
