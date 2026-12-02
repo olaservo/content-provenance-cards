@@ -4,6 +4,7 @@ Changes to the cards and the explorer, newest first. Dates are when the change w
 
 ## 2026-12-02
 
+- On a touch screen, the graph zooms with a two-finger pinch.
 - The Vectorheart credit under the footer also names the David Rumsey Map Collection's early maps of Silicon Valley and the web, which the layer lines come from.
 
 ## 2026-12-01
