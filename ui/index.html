@@ -61,7 +61,7 @@
   main.graph { grid-template-columns: 1fr minmax(280px, 440px); }
   main.graph #list { display: none; }
   #list { border-right: 1px solid var(--line); overflow-y: auto; }
-  .item { padding: 10px 16px; border-bottom: 1px solid var(--line); cursor: pointer; }
+  .item { padding: 10px 16px; border-bottom: 1px solid var(--line); cursor: pointer; overflow-wrap: anywhere; }
   .item:hover { background: var(--chip); }
   .item.sel { background: var(--sel); box-shadow: inset 3px 0 0 var(--accent); }
   .item .n { font-weight: 600; }
@@ -118,7 +118,118 @@
     .hint { display: none; }
     #detail { padding: 16px; }
   }
+  /* Vectorheart, an opt-in theme on the Theme button. An ink header with one mark, a reversed selected row and a fixed track per layer in the list. */
+  .lines, #mark, .credit { display: none; }
+  .eggline { margin: 4px 0 0; font-size: 12px; color: var(--muted); }
+  .egg { display: inline-flex; gap: 2px; align-items: center; justify-content: center; min-width: 28px; min-height: 24px; margin-left: -6px; padding: 0; border: 0; background: none; cursor: pointer; vertical-align: middle; }
+  .egg i { width: 5px; height: 9px; background: var(--muted); opacity: .5; transform: skewX(-22deg); }
+  .egg:hover i, .egg:focus-visible i { opacity: 1; }
+  .egg:hover i:nth-child(1) { background: #ff582f; }
+  .egg:hover i:nth-child(2) { background: #364cf5; }
+  .egg:hover i:nth-child(3) { background: var(--fg); }
+  @keyframes vh-settle { from { transform: translateX(-16px); opacity: 0; } }
+  :root[data-theme="vectorheart"] {
+    color-scheme: light;
+    --ink: #161921; --paper: #eeede4; --signal: #ff582f; --cobalt: #364cf5; --ice: #cdd5fb; --pulse: #d9fb62;
+    --display: "Arial Black", Arial, sans-serif; --mono: Consolas, ui-monospace, Menlo, monospace;
+    --bg: var(--ice); --panel: var(--paper); --canvas: var(--ink); --fg: var(--ink); --muted: #4b4f5c; --line: var(--ink); --edge: #5b6388;
+    --chip: var(--paper); --sel: var(--ink); --accent: var(--cobalt); --priv: var(--ice); --priv-line: var(--ink);
+    --l-provenance: #364cf5; --l-access: #e04a1f; --l-licensing: #b8209a; --l-attribution: #14853a;
+    --l-payments: #7d5a00; --l-identity: #0090a8; --l-governance: #5d6170;
+    /* Layer colours where the surface is ink. */
+    #graphwrap, .item.sel, .chip.on {
+      --l-provenance: #8f9dff; --l-access: #ff582f; --l-licensing: #e04cc0; --l-attribution: #4fd675;
+      --l-payments: #f5a800; --l-identity: #8aeaf5; --l-governance: #787c8c;
+    }
+    body { font-family: Arial, Helvetica, sans-serif; }
+    ::selection { background: var(--pulse); color: var(--ink); }
+    :focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+    header :focus-visible { outline-color: var(--pulse); }
+
+    header { position: relative; background: var(--ink); border-top: 4px solid var(--signal); border-bottom: 0; padding: 0 16px 10px; }
+    header h1 { flex: 1 0 100%; margin: 0; padding: 16px 0 8px; font: 900 clamp(17px, 1.5vw, 21px)/1.15 var(--display); color: var(--paper); }
+    header h1 a { display: block; max-width: calc(100% - min(486px, 36vw) - 32px); }
+    header h1 a:hover { color: inherit; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+    header h1 .sub { font: 12px/1.4 var(--mono); color: var(--ice); margin-top: 5px; }
+    /* The header mark: a column per card and a row per layer, with the open card's column lit. */
+    #mark { display: block; position: absolute; right: 16px; top: 16px; width: min(486px, 36vw); height: auto; pointer-events: none; fill: #363c50; }
+    #mark .on { fill: var(--signal); }
+    header label { color: var(--paper); }
+    .vbtn { border-radius: 0; background: transparent; border-color: var(--paper); color: var(--paper); font: 12px/1.5 var(--mono); text-transform: uppercase; letter-spacing: .08em; padding: 5px 12px; }
+    .vbtn:hover { background: var(--paper); color: var(--ink); }
+    .vbtn.on { background: var(--pulse); border-color: var(--pulse); color: var(--ink); }
+    input[type=search] { border-radius: 0; border-color: var(--paper); background: var(--paper); color: var(--ink); }
+    input[type=search]::placeholder { color: var(--muted); }
+
+    .filters { background: var(--ice); border-bottom: 2px solid var(--ink); padding: 8px 16px; gap: 5px; }
+    .flab, .fmeta, .fnote { font-family: var(--mono); color: var(--ink); }
+    .flab { letter-spacing: .1em; }
+    .chip { border-radius: 0; font-family: var(--mono); padding: 2px 9px; }
+    .chip:hover { border-color: var(--ink); }
+    .chip.on, #detail .chip.on { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+    .chip.clear { background: transparent; border-color: var(--ink); color: var(--ink); }
+    .chip i, .intro .lay, .legend span { border-radius: 0; transform: skewX(-22deg); }
+    .chip i { width: 10px; }
+    #detail .chip { background: var(--ice); }
+
+    #list { background: var(--ice); border-right: 2px solid var(--ink); scrollbar-color: var(--ink) var(--ice); scrollbar-width: thin; }
+    .item { position: relative; background: var(--paper); border-bottom: 2px solid var(--ice); padding: 9px 32px 9px 62px; }
+    .item:hover { background: var(--paper); box-shadow: inset -6px 0 0 var(--ink); }
+    .item:hover .n { text-decoration: underline; }
+    .item .n { font-weight: 700; }
+    .item .t { margin-top: 2px; }
+    .item.sel { background: var(--ink); color: var(--paper); box-shadow: none; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%); }
+    .item.sel .n { text-decoration: none; }
+    .item.sel .t { color: var(--pulse); }
+    .item.sel::after { content: ""; position: absolute; right: 14px; top: 50%; width: 12px; height: 16px; margin-top: -8px; background: var(--paper); clip-path: polygon(0 0, 50% 0, 100% 50%, 50% 100%, 0 100%, 50% 50%); }
+    /* One track per layer, in the order of the Layer filter row. A card fills the tracks of its layers. */
+    .lines { display: flex; gap: 2px; position: absolute; left: 10px; top: 0; bottom: -2px; }
+    .lines i { width: 4px; background: #dedcd1; }
+    .item.sel .lines i { background: #2b2f3b; }
+
+    #detail { background: var(--paper); padding: 22px 28px 28px; scrollbar-color: var(--ink) var(--paper); scrollbar-width: thin; }
+    #detail > *, .intro > * { max-width: 680px; }
+    #detail h2 { font: 900 clamp(24px, 2.6vw, 38px)/1.05 var(--display); letter-spacing: -.015em; margin-bottom: 10px; }
+    #detail h3 { font: 700 12px/1.4 var(--mono); letter-spacing: .12em; color: var(--ink); border-top: 2px solid var(--ink); padding-top: 8px; margin: 26px 0 8px; }
+    #detail a { color: var(--cobalt); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+    #detail a:hover { background: var(--pulse); color: var(--ink); }
+    #detail a.wl.missing { color: #b3280a; }
+    code { border-radius: 0; background: var(--ice); font-family: var(--mono); }
+    .private { border-radius: 0; border-left: 6px solid var(--signal); }
+    .foot { border-top: 2px solid var(--ink); }
+    .credit { display: inline; margin-left: 4px; }
+    .egg i { opacity: 1; }
+    .egg i:nth-child(1) { background: var(--signal); }
+    .egg i:nth-child(2) { background: var(--cobalt); }
+    .egg i:nth-child(3) { background: var(--ink); }
+
+    #graphwrap {
+      --fg: var(--paper); --panel: var(--ink); --line: var(--paper); --muted: var(--ice); --accent: var(--pulse); border-right: 2px solid var(--ink);
+      background: linear-gradient(rgba(205, 213, 251, .07) 1px, transparent 1px) 0 0 / 100% 48px, linear-gradient(90deg, rgba(205, 213, 251, .07) 1px, transparent 1px) 0 0 / 48px 100%, var(--ink);
+    }
+    .node.sel circle { stroke: var(--pulse); stroke-width: 3; }
+    .legend { border-radius: 0; font-family: var(--mono); }
+    .hint { font-family: var(--mono); }
+
+    @media (prefers-reduced-motion: no-preference) { #detail h2 { animation: vh-settle .2s cubic-bezier(.2, .7, .2, 1); } }
+    @media (max-width: 960px) {
+      #mark { display: none; }
+      header h1 a { max-width: none; }
+    }
+    @media (max-width: 720px) {
+      #list { border-right: 0; border-bottom: 2px solid var(--ink); }
+      #graphwrap { border-right: 0; border-bottom: 2px solid var(--ink); }
+      .legend { font: 11px/1.45 Arial, sans-serif; padding: 4px 8px; }
+    }
+  }
 </style>
+<script>
+// Set a saved or linked theme before the page paints.
+try {
+  const t = new URLSearchParams(location.search).get("theme") || localStorage.getItem("cpaa-theme");
+  if (["light", "dark", "vectorheart"].includes(t)) document.documentElement.dataset.theme = t;
+} catch {}
+</script>
 </head>
 <body>
 <header>
@@ -128,6 +239,7 @@
   <input type="search" id="q" placeholder="Search names, aliases, topics">
   <label id="privwrap" hidden><input type="checkbox" id="priv"> private notes</label>
   <button class="vbtn" id="theme" title="Colour theme">Theme: Auto</button>
+  <svg id="mark" aria-hidden="true"></svg>
 </header>
 <noscript><p style="padding: 0 16px">This explorer needs JavaScript. The same cards are available as <a href="cards/">plain pages</a>, <a href="cards.md">Markdown</a> and <a href="cards.json">JSON</a>.</p></noscript>
 <div class="filters" id="filters"></div>
@@ -228,16 +340,37 @@ function visible() {
   return cards.filter(c => [...active].every(t => c.tags.includes(t)) && (!q || haystack(c).includes(q)));
 }
 
+// One slot per layer, shown by the Vectorheart theme only.
+function lines(c) {
+  return `<span class="lines" aria-hidden="true">${LAYERS.map(l => c.tags.includes("layer/" + l) ? `<i style="background:var(--l-${l})" title="${l}"></i>` : "<i></i>").join("")}</span>`;
+}
+
+// The Vectorheart header mark: a column per card, a block for each of its layers.
+function renderMark(sel) {
+  $("mark").setAttribute("viewBox", `0 0 ${cards.length * 6} ${LAYERS.length * 6}`);
+  $("mark").innerHTML = cards.map((c, x) => {
+    return `<g${c.id === sel ? ' class="on"' : ""}>${LAYERS.map((l, y) => c.tags.includes("layer/" + l) ? `<rect x="${x * 6}" y="${y * 6}" width="6" height="6"/>` : "").join("")}</g>`;
+  }).join("");
+}
+
 function renderList() {
   const sel = selected();
   const v = visible();
-  $("list").innerHTML = v.map(c => `<div class="item${c.id === sel ? " sel" : ""}" data-id="${c.id}"><div class="n">${esc(c.name)}</div><div class="t">${esc(c.type)}${c.status ? " · " + esc(c.status) : ""}</div></div>`).join("") || `<div class="item t">No matches</div>`;
+  renderMark(sel);
+  $("list").innerHTML = v.map(c => `<div class="item${c.id === sel ? " sel" : ""}" data-id="${c.id}">${lines(c)}<div class="n">${esc(c.name)}</div><div class="t">${esc(c.type)}${c.status ? " · " + esc(c.status) : ""}</div></div>`).join("") || `<div class="item t">No matches</div>`;
   const el = $("list").querySelector(".item.sel");
   if (el) el.scrollIntoView({ block: "nearest" });
 }
 
 function foot() {
   return `<p class="foot">Compiled by <a href="${SITE}about/">Ola Hungerford</a>${AS_OF ? ", as of " + esc(AS_OF) : ""}${window.VERSION ? `, version <a href="https://github.com/olaservo/content-provenance-cards/releases">${esc(window.VERSION)}</a>` : ""}. <a href="updates.md">Updates</a>, <a href="watch.md">watch list</a> and <a href="changelog.md">changelog</a>. Also as <a href="cards.md">Markdown</a> and <a href="cards.json">JSON</a>. Cards under <a rel="license" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Source on <a href="https://github.com/olaservo/content-provenance-cards">GitHub</a>.</p>`;
+}
+
+const theme = () => document.documentElement.dataset.theme || "auto";
+
+// A small mark under the footer turns the Vectorheart theme on and off. The credit shows while it is on.
+function credit() {
+  return `<p class="eggline"><button class="egg" aria-label="Vectorheart theme" aria-pressed="${theme() === "vectorheart"}" title="Vectorheart theme"><i></i><i></i><i></i></button><span class="credit">The Vectorheart theme was inspired by the Consumer Aesthetics Research Institute's <a href="https://cari.institute/aesthetics/vectorheart" target="_blank" rel="noopener">Vectorheart page</a> and by <a href="https://www.thedesignersrepublic.com/" target="_blank" rel="noopener">The Designers Republic</a>'s sleeves for Autechre.</span></p>`;
 }
 
 function intro() {
@@ -269,7 +402,7 @@ function intro() {
 <li><strong>Plain files</strong>: all cards as <a href="cards.md">Markdown</a> or <a href="cards.json">JSON</a>, one card per file on the <a href="https://content-provenance-field-guide.olahungerford.workers.dev/index.md">Worker</a>, and an index for agents in <a href="llms.txt">llms.txt</a>.</li>
 </ul>
 <p>More in the README's <a href="https://github.com/olaservo/content-provenance-cards#for-agents">For agents</a> section.</p>
-${foot()}</div>`;
+${foot()}${credit()}</div>`;
 }
 
 function renderDetail() {
@@ -291,7 +424,7 @@ function renderDetail() {
   if (c.backlinks.length) h += `<h3>Linked from</h3><ul>${c.backlinks.map(b => `<li>${inline(`[[${b}]]`)}</li>`).join("")}</ul>`;
   const p = window.PRIVATE && $("priv").checked && window.PRIVATE[c.id];
   if (p) h += `<div class="private"><h3>Private</h3>${block(p.summary)}${p.sections.map(s => `<h3>${esc(s.title)}</h3>${block(s.text)}`).join("")}</div>`;
-  $("detail").innerHTML = h + foot();
+  $("detail").innerHTML = h + foot() + credit();
   $("detail").scrollTop = 0;
 }
 
@@ -503,6 +636,7 @@ function render() { renderFilters(); renderList(); renderDetail(); styleGraph();
 
 document.addEventListener("click", e => {
   if (e.target.closest("#home")) { e.preventDefault(); if (location.hash) { history.pushState(null, "", location.pathname + location.search); renderList(); renderDetail(); styleGraph(); } return; }
+  if (e.target.closest(".egg")) { if (theme() === "vectorheart") setTheme(beforeEgg); else { beforeEgg = theme(); setTheme("vectorheart"); } return; }
   if (e.target.closest("#clear")) { active.clear(); $("q").value = ""; render(); return; }
   if (e.target.closest("#ftoggle")) { $("filters").classList.toggle("collapsed"); renderFilters(); return; }
   const chip = e.target.closest(".chip[data-t]");
@@ -524,18 +658,21 @@ if (window.PRIVATE) {
   $("priv").checked = store.get("cpaa-priv") === "1";
   $("priv").addEventListener("change", () => { store.set("cpaa-priv", $("priv").checked ? "1" : "0"); renderDetail(); });
 }
-const THEMES = ["auto", "light", "dark"];
-function setTheme(t) {
+// The Theme button cycles the first three. Vectorheart is turned on by the mark under the footer or by a link.
+const CYCLE = ["auto", "light", "dark"], THEMES = [...CYCLE, "vectorheart"];
+let beforeEgg = "auto";
+function setTheme(t, keep = true) {
   if (t === "auto") delete document.documentElement.dataset.theme;
   else document.documentElement.dataset.theme = t;
   $("theme").textContent = "Theme: " + t[0].toUpperCase() + t.slice(1);
-  store.set("cpaa-theme", t);
+  for (const b of document.querySelectorAll(".egg")) b.setAttribute("aria-pressed", t === "vectorheart");
+  if (keep) store.set("cpaa-theme", t);
 }
-$("theme").addEventListener("click", () => {
-  const cur = store.get("cpaa-theme") || "auto";
-  setTheme(THEMES[(THEMES.indexOf(cur) + 1) % THEMES.length]);
-});
-setTheme(THEMES.includes(store.get("cpaa-theme")) ? store.get("cpaa-theme") : "auto");
+$("theme").addEventListener("click", () => setTheme(CYCLE[(CYCLE.indexOf(theme()) + 1) % CYCLE.length]));
+// A link with ?theme=vectorheart shows that theme without saving it.
+const linked = new URLSearchParams(location.search).get("theme");
+if (THEMES.includes(linked)) setTheme(linked, false);
+else setTheme(THEMES.includes(store.get("cpaa-theme")) ? store.get("cpaa-theme") : "auto");
 if (window.matchMedia("(max-width: 720px)").matches) $("filters").classList.add("collapsed");
 render();
 setView(store.get("cpaa-view") === "graph" ? "graph" : "list");
