@@ -119,7 +119,7 @@
     #detail { padding: 16px; }
   }
   /* Vectorheart, an opt-in theme on the Theme button. An ink header with one mark, a reversed selected row and a fixed track per layer in the list. */
-  .lines, #mark { display: none; }
+  .lines, #mark, .credit { display: none; }
   @keyframes vh-settle { from { transform: translateX(-16px); opacity: 0; } }
   :root[data-theme="vectorheart"] {
     color-scheme: light;
@@ -190,6 +190,7 @@
     code { border-radius: 0; background: var(--ice); font-family: var(--mono); }
     .private { border-radius: 0; border-left: 6px solid var(--signal); }
     .foot { border-top: 2px solid var(--ink); }
+    .credit { display: block; color: var(--muted); font-size: 12px; margin-top: 6px; }
 
     #graphwrap {
       --fg: var(--paper); --panel: var(--ink); --line: var(--paper); --muted: var(--ice); --accent: var(--pulse); border-right: 2px solid var(--ink);
@@ -353,6 +354,11 @@ function foot() {
   return `<p class="foot">Compiled by <a href="${SITE}about/">Ola Hungerford</a>${AS_OF ? ", as of " + esc(AS_OF) : ""}${window.VERSION ? `, version <a href="https://github.com/olaservo/content-provenance-cards/releases">${esc(window.VERSION)}</a>` : ""}. <a href="updates.md">Updates</a>, <a href="watch.md">watch list</a> and <a href="changelog.md">changelog</a>. Also as <a href="cards.md">Markdown</a> and <a href="cards.json">JSON</a>. Cards under <a rel="license" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Source on <a href="https://github.com/olaservo/content-provenance-cards">GitHub</a>.</p>`;
 }
 
+// Shown by the Vectorheart theme only.
+function credit() {
+  return `<p class="credit">The Vectorheart theme was inspired by the Consumer Aesthetics Research Institute's <a href="https://cari.institute/aesthetics/vectorheart" target="_blank" rel="noopener">Vectorheart page</a>.</p>`;
+}
+
 function intro() {
   return `<div class="intro">
 <p>This field guide has cards for the organizations, working groups, specifications and proposals that decide where content came from (provenance), what may be done with it (access, licensing, payment) and whether its source gets credited and its contribution measured (attribution), plus who the agent or signer is (identity) and the bodies and law around them (governance). It is written from inside the Model Context Protocol (MCP) community, so MCP efforts get more cards and more detail than other venues.</p>
@@ -382,7 +388,7 @@ function intro() {
 <li><strong>Plain files</strong>: all cards as <a href="cards.md">Markdown</a> or <a href="cards.json">JSON</a>, one card per file on the <a href="https://content-provenance-field-guide.olahungerford.workers.dev/index.md">Worker</a>, and an index for agents in <a href="llms.txt">llms.txt</a>.</li>
 </ul>
 <p>More in the README's <a href="https://github.com/olaservo/content-provenance-cards#for-agents">For agents</a> section.</p>
-${foot()}</div>`;
+${foot()}${credit()}</div>`;
 }
 
 function renderDetail() {
@@ -404,7 +410,7 @@ function renderDetail() {
   if (c.backlinks.length) h += `<h3>Linked from</h3><ul>${c.backlinks.map(b => `<li>${inline(`[[${b}]]`)}</li>`).join("")}</ul>`;
   const p = window.PRIVATE && $("priv").checked && window.PRIVATE[c.id];
   if (p) h += `<div class="private"><h3>Private</h3>${block(p.summary)}${p.sections.map(s => `<h3>${esc(s.title)}</h3>${block(s.text)}`).join("")}</div>`;
-  $("detail").innerHTML = h + foot();
+  $("detail").innerHTML = h + foot() + credit();
   $("detail").scrollTop = 0;
 }
 
