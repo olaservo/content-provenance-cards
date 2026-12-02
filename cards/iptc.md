@@ -9,7 +9,7 @@ status: RightsML and the Data Mining property; Verified News Publishers List; an
 contribute: "[membership](https://iptc.org/participate/membership/)"
 discussion: "[public discussion forums](https://iptc.org/about-iptc/working-groups/), [RightsML forum](https://groups.io/g/iptc-rightsml)"
 tags: [type/organization, layer/licensing, layer/access, layer/provenance, stage/trust, medium/image, medium/video]
-updated: 2026-11-27
+updated: 2026-12-01
 ---
 News-media standards body. RightsML is a profile of [[w3c-odrl]]. Its photo metadata standard has a Data Mining property. [[cawg]]'s metadata assertion can bind IPTC metadata to a C2PA manifest. With Project Origin it runs the Origin Verified News Publishers List for [[c2pa]] signing.
 
@@ -24,3 +24,4 @@ News-media standards body. RightsML is a profile of [[w3c-odrl]]. Its photo meta
 
 ## History
 - 2026-11-19: The new Controlled Vocabulary server took over the cv.iptc.org address, replacing the server launched in 2014 ([IPTC](https://iptc.org/news/new-controlled-vocabulary-server-now-live-at-cv-iptc-org/)). It publishes IPTC's NewsCodes, including Digital Source Type. IPTC says every vocabulary and concept keeps its identifier URI.
+- 2026-10-21: IPTC members voted at the IPTC Autumn Meeting 2026 to establish the Atomic News Working Group ([IPTC](https://iptc.org/news/iptc-launches-atomic-news-working-group/)). Its charter defines a news atom as "the smallest storage and transport unit of news and journalism". The group is to create a standard for machine-readable news in which each atom carries its own source, timestamp, attribution and context. Paul Kelly is to lead it.
