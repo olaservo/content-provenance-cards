@@ -7,8 +7,8 @@ part_of: "[[dif]]"
 status: Plans to become independent of DIF, with the DIF Steering Committee's support (November 2026); consent assertion started as a placeholder draft 2026-07-12
 contribute: "[spec repositories](https://github.com/orgs/decentralized-identity/repositories?q=cawg), [membership](https://cawg.io/membership/)"
 discussion: "[cawg mailing list](https://lists.identity.foundation/g/cawg)"
-tags: [type/working-group, layer/provenance, layer/identity, layer/access]
-updated: 2026-11-27
+tags: [type/working-group, layer/provenance, layer/identity, layer/permissions]
+updated: 2026-12-02
 ---
 Assertion specs that ride inside [[c2pa]] manifests: identity, training and data mining, consent, metadata, endorsement, certificate policy.
 

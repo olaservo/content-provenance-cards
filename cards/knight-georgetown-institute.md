@@ -4,7 +4,7 @@ aliases: [KGI]
 type: organization
 website: https://kgi.georgetown.edu
 news: https://kgi.georgetown.edu/news/
-tags: [type/organization, layer/governance, layer/access]
+tags: [type/organization, layer/governance, layer/permissions]
 status: Launched a resource hub on the agentic information future on 2026-11-24, with a technical primer on automated web content access
 updated: 2026-12-02
 ---

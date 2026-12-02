@@ -7,8 +7,8 @@ part_of: "[[niso]]"
 status: Phase III (NISO RP-9-2026) published 2026-08-26
 contribute: "[KBART Standing Committee](https://www.niso.org/standards-committees/kbart)"
 discussion: "[KBART Interest Group](https://groups.google.com/a/niso.org/g/kbart-interest/about)"
-tags: [type/specification, layer/access, medium/text]
-updated: 2026-11-21
+tags: [type/specification, layer/permissions, medium/text]
+updated: 2026-12-02
 ---
 NISO recommended practice for sending title lists and coverage data from content providers to knowledge bases and libraries. KBART Automation (NISO RP-26-2019) adds library-specific holdings reports, exchanged by API.
 

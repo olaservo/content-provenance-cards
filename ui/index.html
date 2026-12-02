@@ -15,14 +15,14 @@
     color-scheme: light;
     --bg: #f6f3ed; --panel: #fdfbf7; --canvas: #f1ede5; --fg: #22252b; --muted: #6e6860; --line: #e2dcd1; --edge: #cdc5b8;
     --chip: #ebe5da; --sel: #e6ecf6; --accent: #2f5f9e; --priv: #f8eed6; --priv-line: #e6d3a6;
-    --l-provenance: #3a6db4; --l-access: #c0582f; --l-licensing: #7d5ba6; --l-attribution: #4d8a3a;
+    --l-provenance: #3a6db4; --l-permissions: #c0582f; --l-licensing: #7d5ba6; --l-attribution: #4d8a3a;
     --l-payments: #9a6d12; --l-identity: #1f8796; --l-governance: #847c70;
   }
   :root[data-theme="dark"] {
     color-scheme: dark;
     --bg: #14161b; --panel: #1a1d23; --canvas: #111317; --fg: #e7e3db; --muted: #9b958b; --line: #2b2f37; --edge: #3a3f49;
     --chip: #252930; --sel: #1f2a3b; --accent: #8db2f0; --priv: #282419; --priv-line: #4a4128;
-    --l-provenance: #7fa7e6; --l-access: #ea8b65; --l-licensing: #b39bdc; --l-attribution: #8ec476;
+    --l-provenance: #7fa7e6; --l-permissions: #ea8b65; --l-licensing: #b39bdc; --l-attribution: #8ec476;
     --l-payments: #e2b65e; --l-identity: #5ec3d1; --l-governance: #aaa398;
   }
   @media (prefers-color-scheme: dark) {
@@ -30,7 +30,7 @@
       color-scheme: dark;
       --bg: #14161b; --panel: #1a1d23; --canvas: #111317; --fg: #e7e3db; --muted: #9b958b; --line: #2b2f37; --edge: #3a3f49;
       --chip: #252930; --sel: #1f2a3b; --accent: #8db2f0; --priv: #282419; --priv-line: #4a4128;
-      --l-provenance: #7fa7e6; --l-access: #ea8b65; --l-licensing: #b39bdc; --l-attribution: #8ec476;
+      --l-provenance: #7fa7e6; --l-permissions: #ea8b65; --l-licensing: #b39bdc; --l-attribution: #8ec476;
       --l-payments: #e2b65e; --l-identity: #5ec3d1; --l-governance: #aaa398;
     }
   }
@@ -134,11 +134,11 @@
     --display: "Arial Black", Arial, sans-serif; --mono: Consolas, ui-monospace, Menlo, monospace;
     --bg: var(--ice); --panel: var(--paper); --canvas: var(--ink); --fg: var(--ink); --muted: #4b4f5c; --line: var(--ink); --edge: #5b6388;
     --chip: var(--paper); --sel: var(--ink); --accent: var(--cobalt); --priv: var(--ice); --priv-line: var(--ink);
-    --l-provenance: #364cf5; --l-access: #e04a1f; --l-licensing: #b8209a; --l-attribution: #14853a;
+    --l-provenance: #364cf5; --l-permissions: #e04a1f; --l-licensing: #b8209a; --l-attribution: #14853a;
     --l-payments: #7d5a00; --l-identity: #0090a8; --l-governance: #5d6170;
     /* Layer colours where the surface is ink. */
     #graphwrap, .item.sel, .chip.on {
-      --l-provenance: #8f9dff; --l-access: #ff582f; --l-licensing: #e04cc0; --l-attribution: #4fd675;
+      --l-provenance: #8f9dff; --l-permissions: #ff582f; --l-licensing: #e04cc0; --l-attribution: #4fd675;
       --l-payments: #f5a800; --l-identity: #8aeaf5; --l-governance: #787c8c;
     }
     body { font-family: Arial, Helvetica, sans-serif; }
@@ -375,7 +375,7 @@ function credit() {
 
 function intro() {
   return `<div class="intro">
-<p>This field guide has cards for the organizations, working groups, specifications and proposals that decide where content came from (provenance), what may be done with it (access, licensing, payment) and whether its source gets credited and its contribution measured (attribution), plus who the agent or signer is (identity) and the bodies and law around them (governance). It is written from inside the Model Context Protocol (MCP) community, so MCP efforts get more cards and more detail than other venues.</p>
+<p>This field guide has cards for the organizations, working groups, specifications and proposals that decide where content came from (provenance), what may be done with it (permissions, licensing, payment) and whether its source gets credited and its contribution measured (attribution), plus who the agent or signer is (identity) and the bodies and law around them (governance). It is written from inside the Model Context Protocol (MCP) community, so MCP efforts get more cards and more detail than other venues.</p>
 <p><strong>Early alpha.</strong> This guide is shared for feedback. Card fields, the MCP tools, the plugin layout and the published file formats may change. Send feedback as an <a href="https://github.com/olaservo/content-provenance-cards/issues">issue</a> or pull request.</p>
 <p>This page is maintained by <a href="${SITE}about/">Ola Hungerford</a>. I keep these cards to follow related standards efforts as part of my interests in content provenance and attribution in MCP. To suggest a correction or a new card, <a href="https://github.com/olaservo/content-provenance-cards/issues">open an issue</a>, or fork the <a href="https://github.com/olaservo/content-provenance-cards">repo</a> and open a pull request.</p>
 <p>Pick a card from the list, search, or filter by the tags above. Links inside a card open other cards, and "Linked from" lists the reverse. Where an effort names public places to take part, the card lists them under its name, as described in Ways to take part below. To use the guide from an agent, see For agents below.</p>

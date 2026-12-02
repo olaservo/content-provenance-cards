@@ -4,8 +4,8 @@ aliases: [Article 50]
 type: regulation
 website: https://digital-strategy.ec.europa.eu/en/policies/contents-code-gpai
 status: Opt-out protocol consultation closed 2026-01-23; the Commission has not published its list of generally agreed protocols (searched 2026-11-20); Article 50 applies from 2026-08-02
-tags: [type/regulation, layer/access, layer/governance, layer/provenance]
-updated: 2026-11-20
+tags: [type/regulation, layer/permissions, layer/governance, layer/provenance]
+updated: 2026-12-02
 ---
 The copyright chapter of the GPAI Code of Practice has signatories follow robots.txt and identify and comply with other appropriate machine-readable protocols. Article 50 sets transparency duties for AI-generated content.
 

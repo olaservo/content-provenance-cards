@@ -5,8 +5,8 @@ type: proposal
 website: https://contentsignals.org
 status: Individual AIPREF draft, shown as expired on Datatracker (read 2026-11-15); parsed by policycheck
 discussion: "[ai-control mailing list](https://mailarchive.ietf.org/arch/browse/ai-control/)"
-tags: [type/proposal, layer/access]
-updated: 2026-11-21
+tags: [type/proposal, layer/permissions]
+updated: 2026-12-02
 ---
 Three robots.txt categories, `search`, `ai-input` and `ai-train`, proposed as [[ietf-aipref]] vocabulary.
 

@@ -7,8 +7,8 @@ news: https://creativecommons.org/blog/
 feed: https://creativecommons.org/feed/
 status: CC Signals public alpha planned for early 2027, starting with SourceConnection (announced 2026-11-16)
 discussion: "[community Zulip](https://creativecommons.org/community/)"
-tags: [type/organization, layer/licensing, layer/access, layer/attribution]
-updated: 2026-11-22
+tags: [type/organization, layer/licensing, layer/permissions, layer/attribution]
+updated: 2026-12-02
 ---
 Steward of the CC licenses and CC REL machine-readable license metadata. Proposes [[cc-signals]] and filed AIPREF drafts on exclusions and parameters ([[ietf-aipref]]). The exclusions draft expired on 2026-10-24.
 

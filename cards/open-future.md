@@ -4,8 +4,8 @@ type: organization
 website: https://openfuture.eu
 news: https://openfuture.eu/blog/
 feed: https://openfuture.eu/feed/
-tags: [type/organization, layer/governance, layer/access]
-updated: 2026-11-22
+tags: [type/organization, layer/governance, layer/permissions]
+updated: 2026-12-02
 ---
 European think tank on the digital commons.
 
