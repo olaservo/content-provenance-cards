@@ -2,6 +2,10 @@
 
 Changes to the cards and the explorer, newest first. Dates are when the change was made in the source repo. The site is rebuilt from it afterwards.
 
+## 2026-12-02
+
+- The Vectorheart credit under the footer also names the David Rumsey Map Collection's early maps of Silicon Valley and the web, which the layer lines come from.
+
 ## 2026-12-01
 
 - The explorer and site footers give the plugin version after the as-of date, linked to the releases page. The guide's subtitle sits on its own line under the title.
