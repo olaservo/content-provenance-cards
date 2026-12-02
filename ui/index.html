@@ -120,6 +120,13 @@
   }
   /* Vectorheart, an opt-in theme on the Theme button. An ink header with one mark, a reversed selected row and a fixed track per layer in the list. */
   .lines, #mark, .credit { display: none; }
+  .eggline { margin: 4px 0 0; font-size: 12px; color: var(--muted); }
+  .egg { display: inline-flex; gap: 2px; align-items: center; justify-content: center; min-width: 28px; min-height: 24px; margin-left: -6px; padding: 0; border: 0; background: none; cursor: pointer; vertical-align: middle; }
+  .egg i { width: 5px; height: 9px; background: var(--muted); opacity: .5; transform: skewX(-22deg); }
+  .egg:hover i, .egg:focus-visible i { opacity: 1; }
+  .egg:hover i:nth-child(1) { background: #ff582f; }
+  .egg:hover i:nth-child(2) { background: #364cf5; }
+  .egg:hover i:nth-child(3) { background: var(--fg); }
   @keyframes vh-settle { from { transform: translateX(-16px); opacity: 0; } }
   :root[data-theme="vectorheart"] {
     color-scheme: light;
@@ -190,7 +197,11 @@
     code { border-radius: 0; background: var(--ice); font-family: var(--mono); }
     .private { border-radius: 0; border-left: 6px solid var(--signal); }
     .foot { border-top: 2px solid var(--ink); }
-    .credit { display: block; color: var(--muted); font-size: 12px; margin-top: 6px; }
+    .credit { display: inline; margin-left: 4px; }
+    .egg i { opacity: 1; }
+    .egg i:nth-child(1) { background: var(--signal); }
+    .egg i:nth-child(2) { background: var(--cobalt); }
+    .egg i:nth-child(3) { background: var(--ink); }
 
     #graphwrap {
       --fg: var(--paper); --panel: var(--ink); --line: var(--paper); --muted: var(--ice); --accent: var(--pulse); border-right: 2px solid var(--ink);
@@ -355,9 +366,11 @@ function foot() {
   return `<p class="foot">Compiled by <a href="${SITE}about/">Ola Hungerford</a>${AS_OF ? ", as of " + esc(AS_OF) : ""}${window.VERSION ? `, version <a href="https://github.com/olaservo/content-provenance-cards/releases">${esc(window.VERSION)}</a>` : ""}. <a href="updates.md">Updates</a>, <a href="watch.md">watch list</a> and <a href="changelog.md">changelog</a>. Also as <a href="cards.md">Markdown</a> and <a href="cards.json">JSON</a>. Cards under <a rel="license" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Source on <a href="https://github.com/olaservo/content-provenance-cards">GitHub</a>.</p>`;
 }
 
-// Shown by the Vectorheart theme only.
+const theme = () => document.documentElement.dataset.theme || "auto";
+
+// A small mark under the footer turns the Vectorheart theme on and off. The credit shows while it is on.
 function credit() {
-  return `<p class="credit">The Vectorheart theme was inspired by the Consumer Aesthetics Research Institute's <a href="https://cari.institute/aesthetics/vectorheart" target="_blank" rel="noopener">Vectorheart page</a> and by <a href="https://www.thedesignersrepublic.com/" target="_blank" rel="noopener">The Designers Republic</a>'s sleeves for Autechre.</p>`;
+  return `<p class="eggline"><button class="egg" aria-label="Vectorheart theme" aria-pressed="${theme() === "vectorheart"}" title="Vectorheart theme"><i></i><i></i><i></i></button><span class="credit">The Vectorheart theme was inspired by the Consumer Aesthetics Research Institute's <a href="https://cari.institute/aesthetics/vectorheart" target="_blank" rel="noopener">Vectorheart page</a> and by <a href="https://www.thedesignersrepublic.com/" target="_blank" rel="noopener">The Designers Republic</a>'s sleeves for Autechre.</span></p>`;
 }
 
 function intro() {
@@ -623,6 +636,7 @@ function render() { renderFilters(); renderList(); renderDetail(); styleGraph();
 
 document.addEventListener("click", e => {
   if (e.target.closest("#home")) { e.preventDefault(); if (location.hash) { history.pushState(null, "", location.pathname + location.search); renderList(); renderDetail(); styleGraph(); } return; }
+  if (e.target.closest(".egg")) { if (theme() === "vectorheart") setTheme(beforeEgg); else { beforeEgg = theme(); setTheme("vectorheart"); } return; }
   if (e.target.closest("#clear")) { active.clear(); $("q").value = ""; render(); return; }
   if (e.target.closest("#ftoggle")) { $("filters").classList.toggle("collapsed"); renderFilters(); return; }
   const chip = e.target.closest(".chip[data-t]");
@@ -644,17 +658,17 @@ if (window.PRIVATE) {
   $("priv").checked = store.get("cpaa-priv") === "1";
   $("priv").addEventListener("change", () => { store.set("cpaa-priv", $("priv").checked ? "1" : "0"); renderDetail(); });
 }
-const THEMES = ["auto", "light", "dark", "vectorheart"];
+// The Theme button cycles the first three. Vectorheart is turned on by the mark under the footer or by a link.
+const CYCLE = ["auto", "light", "dark"], THEMES = [...CYCLE, "vectorheart"];
+let beforeEgg = "auto";
 function setTheme(t, keep = true) {
   if (t === "auto") delete document.documentElement.dataset.theme;
   else document.documentElement.dataset.theme = t;
   $("theme").textContent = "Theme: " + t[0].toUpperCase() + t.slice(1);
+  for (const b of document.querySelectorAll(".egg")) b.setAttribute("aria-pressed", t === "vectorheart");
   if (keep) store.set("cpaa-theme", t);
 }
-$("theme").addEventListener("click", () => {
-  const cur = document.documentElement.dataset.theme || "auto";
-  setTheme(THEMES[(THEMES.indexOf(cur) + 1) % THEMES.length]);
-});
+$("theme").addEventListener("click", () => setTheme(CYCLE[(CYCLE.indexOf(theme()) + 1) % CYCLE.length]));
 // A link with ?theme=vectorheart shows that theme without saving it.
 const linked = new URLSearchParams(location.search).get("theme");
 if (THEMES.includes(linked)) setTheme(linked, false);

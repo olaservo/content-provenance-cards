@@ -37,7 +37,7 @@ Then open `ui/index.html` directly in a browser. The generated files are gitigno
 
 In the explorer, the Graph button draws cards as nodes and `[[links]]` as edges, dotted where the only links between two cards are under Compare, coloured by the first `layer/` tag and sized by the number of solid edges. Hover to see neighbours, click to open a card, drag to move nodes or pan, scroll to zoom. Tag filters and search fade out cards that do not match.
 
-The Theme button cycles Auto, Light, Dark and Vectorheart, and saves the choice in the browser. `?theme=<name>` in the URL shows a theme without saving it. Vectorheart is one nested CSS block at the end of the stylesheet in `ui/index.html`, with its own layer colours for paper and for ink. Check it after any change to the explorer's markup or styles.
+The Theme button cycles Auto, Light and Dark, and saves the choice in the browser. A fourth theme, Vectorheart, is turned on and off by the small mark under the footer and is saved the same way. `?theme=<name>` in the URL shows a theme without saving it. Vectorheart is one nested CSS block at the end of the stylesheet in `ui/index.html`, with its own layer colours for paper and for ink. Check it after any change to the explorer's markup or styles.
 
 To use the cards in Obsidian, open this folder as a vault. Dataview can query the frontmatter, for example `TABLE status FROM #layer/attribution`.
 
