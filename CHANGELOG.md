@@ -16,6 +16,7 @@ Changes to the cards and the explorer, newest first. Dates are when the change w
 - Atlan's ai-registry is on the watch list.
 - [[iptc]] records the Atomic News Working Group, which IPTC members voted to establish on 2026-10-21 to create a standard for machine-readable news built from atoms that each carry their own source and attribution.
 - [[spur-coalition]] published a position paper on 2026-11-27 saying that AI systems retrieving publisher content must respect the publisher's machine-use controls whoever initiated the request, and its status and History say so.
+- The explorer's Theme button has a fourth option, Vectorheart, after Auto, Light and Dark. It changes colours, type and layout, and no card text. In the card list it draws one track per layer beside each card, in the order of the Layer filter row, and a card fills the tracks of its layers. A link ending in `?theme=vectorheart` opens the explorer in that theme without saving the choice.
 
 ## 2026-11-27
 
