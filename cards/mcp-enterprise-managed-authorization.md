@@ -4,12 +4,12 @@ aliases: [SEP-990, EMA, ID-JAG]
 type: specification
 website: https://modelcontextprotocol.io/extensions/auth/enterprise-managed-authorization
 part_of: "[[mcp]]"
-status: Stable since 2026-06-18; its interest group was folded into the Authorization IG on 2026-08-17
+status: Stable since 2026-06-18; AWS Sign-In supports it for AWS MCP Server since 2026-11-25; its interest group was folded into the Authorization IG on 2026-08-17
 contribute: "[ext-auth issues](https://github.com/modelcontextprotocol/ext-auth/issues), [Authorization IG charter](https://modelcontextprotocol.io/community/interest-groups/auth)"
 discussion: "[Discord #auth-ig](https://discord.com/channels/1358869848138059966/1360835991749001368)"
 meetings: "[community calendar: auth-ig](https://meet.modelcontextprotocol.io/tag/auth-ig)"
 tags: [type/specification, venue/mcp, layer/identity, layer/access]
-updated: 2026-11-21
+updated: 2026-12-01
 ---
 An MCP authorization extension (`io.modelcontextprotocol/enterprise-managed-authorization`) that lets an organization's identity provider decide which MCP servers its users can reach. The user signs in once. The client exchanges that sign-in at the identity provider for an Identity Assertion JWT Authorization Grant (ID-JAG), and the MCP server's authorization server exchanges the grant for an access token.
 
@@ -26,7 +26,11 @@ An MCP authorization extension (`io.modelcontextprotocol/enterprise-managed-auth
 ## Compare
 - [[getftr]] answers whether a user's institution is entitled to an article, which this extension leaves to the server. Its MCP service authenticates with an API key (docs read 2026-11-16). Neither names the other (searched 2026-11-16).
 
+## In use
+- [AWS Sign-In](https://aws.amazon.com/blogs/security/secure-agentic-access-to-aws-with-enterprise-managed-authorization/) (2026-11-25) accepts an ID-JAG from an enterprise identity provider such as Okta for access to AWS MCP Server, with IAM permissions deciding what the agent may do ([setup](https://docs.aws.amazon.com/signin/latest/userguide/aws-mcp-server.html)).
+
 ## History
+- 2026-11-25: AWS Sign-In added support for the extension for AWS MCP Server, with an Okta walkthrough ([AWS Security Blog](https://aws.amazon.com/blogs/security/secure-agentic-access-to-aws-with-enterprise-managed-authorization/)).
 - 2026-08-17: Interest group folded into the Authorization IG.
 - 2026-06-18: Extension announced as stable.
 - 2025-06-04: SEP-990 created.
