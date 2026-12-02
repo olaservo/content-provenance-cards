@@ -70,7 +70,7 @@ The `feed-watch` workflow runs each Tuesday and can be started by hand. A step b
 
 gh-aw replaces links in the description with `(redacted)` unless their host is in `safe-outputs.allowed-domains` in `feed-watch.md`. `pr-review.md` has the same list for its reviews. The list holds the hosts of the watch list's news and feed URLs. `node build.mjs` warns when one is missing from either file. Add the host to both and recompile with `gh aw compile`.
 
-The pull request is opened with `GITHUB_TOKEN`, so `build` and `pr-review` do not run when it opens. Marking it ready for review starts `pr-review`, and a push from the maintainer starts `build`. To have them run on open, add a `GH_AW_CI_TRIGGER_TOKEN` secret, see [Triggering CI](https://github.github.com/gh-aw/reference/triggering-ci/).
+The pull request is opened with `GITHUB_TOKEN`, which cannot start other workflows. gh-aw then pushes an empty commit to its branch with the `GH_AW_CI_TRIGGER_TOKEN` secret, so `build` and `pr-review` run when it opens, see [Triggering CI](https://github.github.com/gh-aw/reference/triggering-ci/). The secret is a fine-grained personal access token with Contents read and write on this repository only, added 2026-12-01. Renew it before it expires. `pr-review` runs on drafts too, so each feed-watch pull request uses Copilot quota.
 
 To read the posts locally, run `node build.mjs --public`, then `node review/fetch-feeds.mjs <YYYY-MM-DD> feeds`. `feeds/` is gitignored.
 
