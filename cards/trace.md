@@ -4,8 +4,8 @@ aliases: [Trusted Retrieval and Attribution for Content Ecosystems]
 type: project
 website: https://www.countermetrics.org/trace-project/
 status: Launched 2026-10-06 with funding for three projects
-tags: [type/project, layer/provenance, layer/attribution, layer/access, medium/text]
-updated: 2026-11-20
+tags: [type/project, layer/provenance, layer/attribution, layer/permissions, medium/text]
+updated: 2026-12-02
 ---
 An initiative of scholarly publishers and standards bodies on how AI systems retrieve, attribute and report their use of scholarly content. It was announced at the STM conference in Frankfurt on 2026-10-06 and brings together STM, [[niso]], [[counter]] and Ithaka S+R. It funds three projects and has no site of its own (searched 2026-11-16).
 

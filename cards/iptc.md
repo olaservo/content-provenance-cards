@@ -8,8 +8,8 @@ feed: https://iptc.org/feed/
 status: RightsML and the Data Mining property; Verified News Publishers List; answered the EU opt-out consultation
 contribute: "[membership](https://iptc.org/participate/membership/)"
 discussion: "[public discussion forums](https://iptc.org/about-iptc/working-groups/), [RightsML forum](https://groups.io/g/iptc-rightsml)"
-tags: [type/organization, layer/licensing, layer/access, layer/provenance, stage/trust, medium/image, medium/video]
-updated: 2026-12-01
+tags: [type/organization, layer/licensing, layer/permissions, layer/provenance, stage/trust, medium/image, medium/video]
+updated: 2026-12-02
 ---
 News-media standards body. RightsML is a profile of [[w3c-odrl]]. Its photo metadata standard has a Data Mining property. [[cawg]]'s metadata assertion can bind IPTC metadata to a C2PA manifest. With Project Origin it runs the Origin Verified News Publishers List for [[c2pa]] signing.
 

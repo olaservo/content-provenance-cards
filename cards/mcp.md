@@ -10,8 +10,8 @@ status: Next spec release moved to 2027-03-30 (SEP-3398); SEPs need Working Grou
 contribute: "[contributing guide](https://modelcontextprotocol.io/community/contributing), [SEP guidelines](https://modelcontextprotocol.io/community/sep-guidelines)"
 discussion: "[MCP community channels](https://modelcontextprotocol.io/community/communication), [MCP Contributor Discord](https://discord.gg/modelcontextprotocol)"
 meetings: "[meeting calendar](https://meet.modelcontextprotocol.io/)"
-tags: [type/specification, venue/mcp, layer/provenance, layer/attribution]
-updated: 2026-11-24
+tags: [type/specification, venue/mcp, layer/provenance, layer/attribution, topic/discovery]
+updated: 2026-12-02
 ---
 The protocol between agents and the tools, resources, prompts and skills they read. MCP is the hop where content provenance can be carried or lost.
 
