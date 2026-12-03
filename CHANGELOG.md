@@ -4,6 +4,7 @@ Changes to the cards and the explorer, newest first. Dates are when the change w
 
 ## 2026-12-02
 
+- [[knight-georgetown-institute]] records its technical primer on automated web content access, announced 2026-11-24, and links six of the efforts it covers.
 - The Vectorheart credit under the footer also names the David Rumsey Map Collection's early maps of Silicon Valley and the web, which the layer lines come from.
 
 ## 2026-12-01
