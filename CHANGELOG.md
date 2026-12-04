@@ -2,6 +2,10 @@
 
 Changes to the cards and the explorer, newest first. Dates are when the change was made in the source repo. The site is rebuilt from it afterwards.
 
+## 2026-12-04
+
+- On a touch screen, the graph zooms with a two-finger pinch.
+
 ## 2026-12-02
 
 - The access layer is now called permissions: whether a crawler or agent may read or use content, as a preference the publisher states or an entitlement the agent must hold. Links and filters that use `layer/access` no longer match, and the MCP tools take `permissions` as the layer. "Access" is left for the channels agents use to reach content, as in KGI's primer.
