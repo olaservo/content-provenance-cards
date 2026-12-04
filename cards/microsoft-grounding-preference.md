@@ -1,13 +1,13 @@
 ---
 name: Microsoft training and grounding preferences
 aliases: [ai-grounding:disallow]
-type: proposal
+type: specification
 website: https://blogs.bing.com/search/2026/10/your-content-your-choice-clearer-preferences-for-training-and-grounding/
 news: https://blogs.bing.com/search/
 feed: https://blogs.bing.com/search/feed/
 status: Announced 2026-10-30; effective 2027-02-01; NoArchive and NoCache stop being read as preferences after 2027-03-01
-tags: [type/proposal, layer/permissions, stage/after-delivery]
-updated: 2026-12-02
+tags: [type/specification, layer/permissions, stage/after-delivery]
+updated: 2026-12-04
 ---
 Training via [[aipref-training-token]] or a page-level `ai-training:disallow`, plus a separate page-level grounding preference (`ai-grounding:disallow`, or `ai-grounding:disallowextended` to limit grounding to Microsoft-operated experiences) with no robots.txt form. Replaces `NoArchive` and `NoCache`.
 

@@ -74,7 +74,7 @@ const mcp = createMcpHandler(async () => {
       inputSchema: z.object({
         query: z.string().optional().describe("Words to match. Every word must appear somewhere in the card. Leave out to list by layer or type."),
         layer: z.enum(layers as [string, ...string[]]).optional().describe("Only cards on this layer"),
-        type: z.string().optional().describe("Only cards of this type, for example organization, working-group, specification or proposal"),
+        type: z.string().optional().describe("Only cards of this type: organization, group, specification, project or regulation"),
         limit: z.number().int().min(1).max(100).optional().describe("Most cards to return. Default 20."),
       }),
       annotations: { readOnlyHint: true },

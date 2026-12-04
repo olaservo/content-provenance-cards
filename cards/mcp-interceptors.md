@@ -1,15 +1,15 @@
 ---
 name: MCP Interceptors WG and SEP-2624
 aliases: [SEP-2624, experimental-ext-interceptors]
-type: working-group
+type: group
 website: https://github.com/modelcontextprotocol/modelcontextprotocol/pull/2624
 part_of: "[[mcp]]"
 status: SEP open; chain concept removed 2026-10-27; `signature` on ValidationResult reserved
 contribute: "[SEP-2624 PR](https://github.com/modelcontextprotocol/modelcontextprotocol/pull/2624), [experimental-ext-interceptors](https://github.com/modelcontextprotocol/experimental-ext-interceptors)"
 discussion: "[MCP community channels](https://modelcontextprotocol.io/community/communication)"
 meetings: "[community calendar: interceptors-wg](https://meet.modelcontextprotocol.io/tag/interceptors-wg)"
-tags: [type/working-group, venue/mcp, layer/provenance, layer/attribution, stage/boundary]
-updated: 2026-11-24
+tags: [type/group, venue/mcp, layer/provenance, layer/attribution, stage/boundary]
+updated: 2026-12-04
 ---
 Context middleware for clients, servers and gateways: deterministic code that sees each request and result on the way through. It is the place in MCP where a provenance or attribution check, such as a seal or citation validator, can run without a core spec change.
 
