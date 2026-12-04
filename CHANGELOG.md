@@ -5,6 +5,7 @@ Changes to the cards and the explorer, newest first. Dates are when the change w
 ## 2026-12-04
 
 - Card types are now organization, group, specification, project and regulation. Working, community and interest groups are all `group`, and proposals are `specification`, with how far along each is left to `status`. [[w3c-odrl]] is a specification, since the card describes the policy language. Links and filters that use the old `type/` tags no longer match, and the MCP `search_cards` tool takes the new values.
+- Each type has a definition, such as a group you can join or a spec you can implement. The explorer shows it when you hover over a type filter, and does the same for layer and stage filters. The vocabulary in the agent files lists the types, and the `search_cards` tool describes them.
 
 ## 2026-12-02
 

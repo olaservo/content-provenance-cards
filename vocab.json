@@ -8,6 +8,13 @@
   "identity": "who the agent, crawler or signer is",
   "governance": "the foundations, policy bodies and regulation around the rest"
  },
+ "types": {
+  "organization": "a company, foundation, standards body or institute that runs or backs other efforts",
+  "group": "a group you can join, such as a working, community or interest group, that writes or steers a spec, registry or policy",
+  "specification": "a spec you can implement, whether published, in draft or proposed. How far along it is goes in the status",
+  "project": "a tool, dataset, registry or programme you can use or take part in",
+  "regulation": "a law, ruling or official code of practice you may have to follow"
+ },
  "stages": {
   "at-rest": "content or a skill is signed where it is stored",
   "in-transit": "the credential travels with the content across a tool call",

@@ -39,6 +39,8 @@ const updates = data.updates as Update[];
 const matches = data.matches as Match[];
 const byId = new Map(cards.map((c) => [c.id, c]));
 const layers = Object.keys(data.vocab.layers);
+const types = Object.keys(data.vocab.types);
+const typeText = Object.entries(data.vocab.types as Record<string, string>).map(([k, v]) => `${k}: ${v}`).join("; ");
 const layersOf = (c: Card) => c.tags.filter((t) => t.startsWith("layer/")).map((t) => t.slice(6));
 const plain = (s: string) => s.replace(/\[\[([^\]|#]+)(?:#[^\]|]*)?(?:\|([^\]]*))?\]\]/g, (_, id: string, label?: string) => label || byId.get(id.trim())?.name || id);
 const cardUri = (id: string) => `skill://${READER}/references/cards/${id}.md`;
@@ -74,7 +76,7 @@ const mcp = createMcpHandler(async () => {
       inputSchema: z.object({
         query: z.string().optional().describe("Words to match. Every word must appear somewhere in the card. Leave out to list by layer or type."),
         layer: z.enum(layers as [string, ...string[]]).optional().describe("Only cards on this layer"),
-        type: z.string().optional().describe("Only cards of this type: organization, group, specification, project or regulation"),
+        type: z.enum(types as [string, ...string[]]).optional().describe(`Only cards of this type. ${typeText}.`),
         limit: z.number().int().min(1).max(100).optional().describe("Most cards to return. Default 20."),
       }),
       annotations: { readOnlyHint: true },

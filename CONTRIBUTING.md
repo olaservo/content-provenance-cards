@@ -60,15 +60,7 @@ Required: `name`, `type`, `tags`, and a `## Topics` section. Everything else is 
 - `contribute`, `discussion` and `meetings`: the public places to take part, each as one or more markdown links in a quoted string. `contribute` is how to work on the effort itself: its issue tracker or specification repository, or the membership, join page or committee you have to be part of before you can contribute. `discussion` is where people talk about the effort in public: a chat space such as Zulip, Discord or Slack, a forum, a mailing list or GitHub Discussions. `meetings` is a public calendar of the effort's meetings, or its own page that lists open calls and how to join them. Use only venues the effort or its parent names on its own pages, never a contact person or a social media account. A page about adopting, licensing or signing on to an effort belongs in `## In use` or `status`. Leave a field out when there is no public venue. The definitions are under `participation` in `vocab.json`, and the explorer and agent files show them. The build still reads the old name `participate` as `contribute` and warns about it.
 - `news` and `feed`: `news` is the page where the effort posts its blog or announcements, and `feed` is that page's RSS, Atom or JSON feed. Each takes one URL or an inline list. Use the effort's own page, not a social media account. For a specification that lives in a repository, the releases page and its `releases.atom` count. A card whose news appears only on its parent's blog leaves both out, and the parent's card carries them. See [Watch list](#watch-list).
 
-`type` is one of:
-
-- `organization`: a company, foundation, standards body or institute.
-- `group`: a working group, community group, interest group or similar body that people join to write or steer something. The venue tag and `part_of` say whose group it is.
-- `specification`: a published spec, a draft, or a proposal for one. How far along it is goes in `status`.
-- `project`: a tool, dataset, registry or programme that people use or take part in.
-- `regulation`: a law, ruling or official code of practice.
-
-Tags are nested Obsidian tags:
+`type` is one of `organization`, `group`, `specification`, `project` and `regulation`, defined under `types` in `vocab.json`. The explorer shows the definitions as tooltips and the agent files list them. Tags are nested Obsidian tags:
 
 - `type/...` mirrors `type` so it shows in the tag pane.
 - `layer/provenance`, `layer/permissions`, `layer/licensing`, `layer/attribution`, `layer/payments`, `layer/identity`, `layer/governance`.

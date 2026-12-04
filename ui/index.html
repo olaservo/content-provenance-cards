@@ -272,9 +272,10 @@ const LAYER_TEXT = VOCAB.layers, STAGE_TEXT = VOCAB.stages, LABELS = VOCAB.label
 const LAYERS = Object.keys(LAYER_TEXT), STAGES = Object.keys(STAGE_TEXT);
 const MEDIA_TEXT = VOCAB.media || {}, MEDIA = Object.keys(MEDIA_TEXT);
 const TOPIC_TEXT = VOCAB.topics || {}, TOPICS = Object.keys(TOPIC_TEXT);
+const TYPE_TEXT = VOCAB.types || {}, TYPES = Object.keys(TYPE_TEXT);
 const PART_TEXT = VOCAB.participation || {}, PART = Object.keys(PART_TEXT);
 const partLabel = k => k[0].toUpperCase() + k.slice(1);
-const GROUPS = [["layer", "Layer", LAYERS], ["stage", "Stage", STAGES], ["medium", "Medium", MEDIA], ["topic", "Topic", TOPICS], ["type", "Type", null], ["", "Other", null]];
+const GROUPS = [["layer", "Layer", LAYERS], ["stage", "Stage", STAGES], ["medium", "Medium", MEDIA], ["topic", "Topic", TOPICS], ["type", "Type", TYPES], ["", "Other", null]];
 
 function human(t) {
   if (LABELS[t]) return LABELS[t];
@@ -286,7 +287,10 @@ function chip(t) {
   const dot = t.startsWith("layer/") ? `<i style="background:var(--l-${t.slice(6)})"></i>` : "";
   const medium = t.startsWith("medium/") && MEDIA_TEXT[t.slice(7)];
   const topic = t.startsWith("topic/") && TOPIC_TEXT[t.slice(6)];
-  const tip = medium ? `${t.slice(7)}: ${medium}. A card with no medium tag is media-neutral.` : topic ? `${t.slice(6)}: ${topic}.` : t;
+  const kind = t.startsWith("type/") && TYPE_TEXT[t.slice(5)];
+  const layer = t.startsWith("layer/") && LAYER_TEXT[t.slice(6)];
+  const stage = t.startsWith("stage/") && STAGE_TEXT[t.slice(6)];
+  const tip = medium ? `${t.slice(7)}: ${medium}. A card with no medium tag is media-neutral.` : topic ? `${t.slice(6)}: ${topic}.` : kind ? `${t.slice(5)}: ${kind}.` : layer ? `${t.slice(6)}: ${layer}.` : stage ? `${human(t)}: ${stage}.` : t;
   return `<span class="chip${active.has(t) ? " on" : ""}" data-t="${esc(t)}" title="${esc(tip)}">${dot}${esc(human(t))}</span>`;
 }
 
@@ -381,6 +385,8 @@ function intro() {
 <p>Pick a card from the list, search, or filter by the tags above. Links inside a card open other cards, and "Linked from" lists the reverse. Where an effort names public places to take part, the card lists them under its name, as described in Ways to take part below. To use the guide from an agent, see For agents below.</p>
 <h3>Layers</h3>
 <ul>${LAYERS.map(l => `<li><span class="lay" style="background:var(--l-${l})"></span><strong>${l}</strong>: ${LAYER_TEXT[l]}.</li>`).join("")}</ul>
+<h3>Types</h3>
+<ul>${TYPES.map(k => `<li><strong>${k}</strong>: ${TYPE_TEXT[k]}.</li>`).join("")}</ul>
 <h3>Stages</h3>
 <p>Stages help label where a card sits on the path content takes through an agent at inference time.  Ola made these up so they are subject to change.</p>
 <ul>${STAGES.map(s => `<li><strong>${human("stage/" + s)}</strong>: ${STAGE_TEXT[s]}.</li>`).join("")}</ul>
