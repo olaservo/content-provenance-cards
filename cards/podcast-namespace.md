@@ -6,8 +6,8 @@ website: https://github.com/Podcastindex-org/podcast-namespace
 status: 27 tags formalized in seven phases from 2020 to 2024; Phase 8 open
 contribute: "[GitHub issues](https://github.com/Podcastindex-org/podcast-namespace/issues)"
 discussion: "[GitHub Discussions](https://github.com/Podcastindex-org/podcast-namespace/discussions), [podcastindex.social](https://podcastindex.social)"
-tags: [type/specification, layer/payments, layer/licensing, layer/attribution, layer/access, medium/audio]
-updated: 2026-11-22
+tags: [type/specification, layer/payments, layer/licensing, layer/attribution, layer/permissions, medium/audio]
+updated: 2026-12-02
 ---
 RSS namespace for podcast feeds, written in the open as part of the Podcasting 2.0 project. Its tags let a feed carry funding links, payment recipients, a licence, credits and platform blocking. The [README](https://github.com/Podcastindex-org/podcast-namespace#readme) says "We are not a 'standards body'". A tag is adopted when there is consensus and at least one host and one app commit to it, or it is already in use.
 

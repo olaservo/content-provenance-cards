@@ -1,7 +1,7 @@
 {
  "layers": {
-  "provenance": "where content came from and what was done to it, carried as signed records",
-  "access": "whether a crawler or agent may read or use content, and how that preference is expressed",
+  "provenance": "where content came from and what was done to it, carried as metadata or signed records",
+  "permissions": "whether a crawler or agent may read or use content, as a preference the publisher states or an entitlement the agent must hold",
   "licensing": "the terms and prices for use, in a form machines can read",
   "attribution": "whether the source is credited where the content ends up, and how its contribution to an output is measured so it can be paid",
   "payments": "how a use gets paid for, from HTTP 402 to agent checkout",
@@ -25,7 +25,7 @@
  },
  "topics": {
   "skills": "agent skills and plugins, and how they are packaged, signed, listed and credited",
-  "discovery": "how an agent finds a server, an agent or a skill, through registries, catalogs and well-known files",
+  "discovery": "how an agent finds and reaches content, servers, other agents or skills, through registries, catalogs, well-known files such as llms.txt, and endpoints such as MCP servers, NLWeb and WebMCP",
   "lineage": "how a work or a dataset records what it was made from, such as a parent it was derived from, the parts it is composed of and the inputs to the process that produced it",
   "quality": "signals a buyer or agent uses to judge whether content, data, a skill or a service is worth using or paying more for, such as ratings, certifications and benchmarks"
  },
