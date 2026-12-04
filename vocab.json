@@ -11,7 +11,7 @@
  "types": {
   "organization": "a company, foundation, standards body or institute that runs or backs other efforts",
   "group": "a group you can join, such as a working, community or interest group, that writes or steers a spec, registry or policy",
-  "specification": "a spec you can implement, whether published, in draft or proposed. How far along it is goes in the status",
+  "specification": "a spec, draft or proposal for one, which you can implement or comment on. How far along it is goes in the status",
   "project": "a tool, dataset, registry or programme you can use or take part in",
   "regulation": "a law, ruling or official code of practice you may have to follow"
  },
