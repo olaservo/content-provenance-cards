@@ -1,13 +1,13 @@
 ---
 name: C2PA content credentials in MCP _meta
 aliases: ["#3225", org.c2pa/credential]
-type: proposal
+type: specification
 website: https://github.com/modelcontextprotocol/modelcontextprotocol/discussions/3225
 part_of: "[[mcp]]"
 status: Discussion closed 2026-09-25 when the spec repo limited Discussions to meeting notes; no SEP filed yet
 discussion: "[MCP community channels](https://modelcontextprotocol.io/community/communication)"
-tags: [type/proposal, layer/provenance, stage/in-transit, venue/mcp]
-updated: 2026-11-21
+tags: [type/specification, layer/provenance, stage/in-transit, venue/mcp]
+updated: 2026-12-04
 ---
 Carry a [[c2pa]] credential for tool results and resources in MCP `_meta` under `org.c2pa/credential`.
 

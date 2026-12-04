@@ -23,7 +23,7 @@ For each changed card:
 - Venues. `contribute`, `discussion` and `meetings` list only venues the effort or its parent names on its own pages. Never a person, a contact address or a social media account. A page about adopting or signing on to an effort belongs in `## In use` or `status`.
 - In use. Each bullet names something released or running, with a date and a link. Commitments, pilots and open pull requests belong in `status`.
 - News and feed. `news` is the effort's own blog or announcements page and `feed` its RSS, Atom or JSON feed.
-- Tags. `type/` matches `type`. Layer, stage, medium and topic tags use the values in `vocab.json`. A medium tag needs the effort's own material to name the medium.
+- Tags. `type/` matches `type`, and `type` is one of the types in `vocab.json`. Layer, stage, medium and topic tags use the values in `vocab.json`. A medium tag needs the effort's own material to name the medium.
 - Style. One fact per sentence. Dates as the source gave them. Counts and estimates attributed to whoever made them. Nothing from a private channel.
 
 For the change as a whole:

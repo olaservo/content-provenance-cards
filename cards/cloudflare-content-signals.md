@@ -1,12 +1,12 @@
 ---
 name: Cloudflare Content Signals
 aliases: [draft-romm-aipref-contentsignals]
-type: proposal
+type: specification
 website: https://contentsignals.org
 status: Individual AIPREF draft, shown as expired on Datatracker (read 2026-11-15); parsed by policycheck
 discussion: "[ai-control mailing list](https://mailarchive.ietf.org/arch/browse/ai-control/)"
-tags: [type/proposal, layer/permissions]
-updated: 2026-12-02
+tags: [type/specification, layer/permissions]
+updated: 2026-12-04
 ---
 Three robots.txt categories, `search`, `ai-input` and `ai-train`, proposed as [[ietf-aipref]] vocabulary.
 

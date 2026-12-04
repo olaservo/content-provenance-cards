@@ -1,7 +1,7 @@
 ---
 name: IETF AI Preferences Working Group
 aliases: [AIPREF]
-type: working-group
+type: group
 website: https://datatracker.ietf.org/wg/aipref/about/
 news: https://datatracker.ietf.org/wg/aipref/history/
 feed: https://datatracker.ietf.org/feed/group-changes/aipref/
@@ -10,8 +10,8 @@ status: vocab-08 (2026-09-14) without consensus; attach-05 (2026-08-19); IETF 12
 contribute: "[GitHub issues](https://github.com/ietf-wg-aipref/drafts/issues)"
 discussion: "[ai-control mailing list](https://mailarchive.ietf.org/arch/browse/ai-control/), [Zulip](https://zulip.ietf.org/#narrow/stream/aipref)"
 meetings: "[meetings](https://datatracker.ietf.org/wg/aipref/meetings/)"
-tags: [type/working-group, layer/permissions, stage/after-delivery]
-updated: 2026-12-02
+tags: [type/group, layer/permissions, stage/after-delivery]
+updated: 2026-12-04
 ---
 Vocabulary for AI usage preferences and how they attach to content (`Content-Usage` header and robots.txt directive).
 

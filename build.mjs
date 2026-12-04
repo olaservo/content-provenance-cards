@@ -228,6 +228,8 @@ const layersOf = (c) => c.tags.filter((t) => t.startsWith("layer/")).map((t) => 
 const line = (c, href) => `- [${c.name}](${href(c.id)}) (${[c.type, ...layersOf(c)].join(", ")})${c.status ? ": " + plain(c.status) : ""}`;
 const topicFile = (t, href) =>
   [`# Topic: ${t}`, "", `${t[0].toUpperCase() + t.slice(1)}: ${vocab.topics[t]}.`, "", ...cards.filter((c) => topicsOf(c).includes(t)).map((c) => line(c, href)), ""].join("\n");
+const typeDefs = ["## Types", "", "What kind of effort a card describes.", "", ...Object.entries(vocab.types).map(([k, v]) => `- ${k}: ${v}.`)];
+for (const c of cards) if (!vocab.types[c.type]) console.warn(`type ${c.type} on ${c.id} has no definition in vocab.json`);
 const topicDefs = ["## Topic tags", "", "Subjects that cards on different layers share.", "", ...Object.entries(vocab.topics).map(([k, v]) => `- ${k}: ${v}.`)];
 // Contribute, Discussion and Meetings: the public places to take part that a card lists.
 const PART = Object.keys(vocab.participation);
@@ -310,6 +312,8 @@ const cardsMd = [
   "## Layers",
   "",
   ...Object.entries(vocab.layers).map(([k, v]) => `- ${k}: ${v}.`),
+  "",
+  ...typeDefs,
   "",
   "## Stages",
   "",
@@ -501,6 +505,8 @@ if (workerMode) {
     "",
     ...Object.entries(vocab.layers).map(([k, v]) => `- ${k}: ${v}.`),
     "",
+    ...typeDefs,
+    "",
     "## Stages",
     "",
     "Where a card sits on the path content takes through an agent. Not every card has one.",
@@ -546,6 +552,8 @@ if (workerMode) {
       "## Layers",
       "",
       ...Object.entries(vocab.layers).map(([k, v]) => `- ${k}: ${v}.`),
+      "",
+      ...typeDefs,
       "",
       "## Stages",
       "",

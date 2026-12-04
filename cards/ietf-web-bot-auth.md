@@ -1,7 +1,7 @@
 ---
 name: IETF Web Bot Auth Working Group
 aliases: [webbotauth]
-type: working-group
+type: group
 website: https://datatracker.ietf.org/wg/webbotauth/about/
 news: https://datatracker.ietf.org/wg/webbotauth/history/
 feed: https://datatracker.ietf.org/feed/group-changes/webbotauth/
@@ -10,8 +10,8 @@ status: WG draft httpsig-protocol-01 (2026-10-29); met at IETF 127 on 2026-11-17
 contribute: "[GitHub issues](https://github.com/webbotauth/draft-ietf-webbotauth-httpsig-protocol/issues)"
 discussion: "[web-bot-auth mailing list](https://mailarchive.ietf.org/arch/browse/web-bot-auth/), [Zulip](https://zulip.ietf.org/#narrow/stream/webbotauth)"
 meetings: "[meetings](https://datatracker.ietf.org/wg/webbotauth/meetings/)"
-tags: [type/working-group, layer/identity, layer/permissions]
-updated: 2026-12-02
+tags: [type/group, layer/identity, layer/permissions]
+updated: 2026-12-04
 ---
 Signed bot traffic with RFC 9421 HTTP message signatures and a key directory at `/.well-known/http-message-signatures-directory`.
 

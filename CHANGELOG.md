@@ -2,6 +2,11 @@
 
 Changes to the cards and the explorer, newest first. Dates are when the change was made in the source repo. The site is rebuilt from it afterwards.
 
+## 2026-12-04
+
+- Card types are now organization, group, specification, project and regulation. Working, community and interest groups are all `group`, and proposals are `specification`, with how far along each is left to `status`. [[w3c-odrl]] is a specification, since the card describes the policy language. Links and filters that use the old `type/` tags no longer match, and the MCP `search_cards` tool takes the new values.
+- Each type has a definition, such as a group you can join or a spec you can implement or comment on. The explorer shows it when you hover over a type filter, and does the same for layer and stage filters. The vocabulary in the agent files lists the types, and the `search_cards` tool describes them.
+
 ## 2026-12-02
 
 - The access layer is now called permissions: whether a crawler or agent may read or use content, as a preference the publisher states or an entitlement the agent must hold. Links and filters that use `layer/access` no longer match, and the MCP tools take `permissions` as the layer. "Access" is left for the channels agents use to reach content, as in KGI's primer.
