@@ -48,7 +48,7 @@ Other clients take the same URL as a Streamable HTTP server. A client with the [
 | `get_card` | One card as Markdown, by id. |
 | `list_updates` | Dated events from the cards' histories, newest first, optionally limited by date range, card or layer. |
 | `list_unconnected` | The pairs in `matches.md`: cards the guide compares that no primary source connects. |
-| `search` and `fetch` | The same search and cards in the shape ChatGPT deep research and company knowledge expect: `search` takes a few keywords and returns up to 10 cards, ranked with id, title and Explorer URL, and `fetch` returns one card's text by id. |
+| `search` and `fetch` | The same search and cards in the shape ChatGPT deep research and company knowledge expect: `search` takes a few keywords and returns up to 10 cards, best match first, each with its id, title and Explorer URL. `fetch` returns one card's text by id. |
 
 ### Skills
 
