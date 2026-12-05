@@ -8,6 +8,7 @@ Changes to the cards and the explorer, newest first. Dates are when the change w
 - On a touch screen, the graph zooms with a two-finger pinch.
 - `search_cards` matches words in any form, so "training" also finds cards that say `ai-train`, and returns up to 40 cards by default. Cards that only mention the words are ranked by relevance. `search` matches word forms the same way.
 - The [[cc-signals]], [[ai-robots-txt]] and [[w3c-tdmrep]] summaries say how each one relates to AI training.
+- The contributor and reviewer skills ask for summaries written in the words a reader would search for.
 - The reader skill also applies when the user's own work touches these areas without naming them, such as writing robots.txt, signing skills or images, or listing an MCP server in a registry. In that case it answers the task first and ends with where the user could take part in any draft their work relies on.
 
 ## 2026-12-04

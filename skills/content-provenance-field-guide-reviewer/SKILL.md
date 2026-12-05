@@ -24,6 +24,7 @@ For each changed card:
 - In use. Each bullet names something released or running, with a date and a link. Commitments, pilots and open pull requests belong in `status`.
 - News and feed. `news` is the effort's own blog or announcements page and `feed` its RSS, Atom or JSON feed.
 - Tags. `type/` matches `type`, and `type` is one of the types in `vocab.json`. Layer, stage, medium and topic tags use the values in `vocab.json`. A medium tag needs the effort's own material to name the medium.
+- Findability. The summary says what the effort covers in the words a reader would search for, such as AI training, opt-out, credit or payment, and not only in the effort's own terms. A summary that only names the effort's own mechanism gets a suggestion, not a failure.
 - Style. One fact per sentence. Dates as the source gave them. Counts and estimates attributed to whoever made them. Nothing from a private channel.
 
 For the change as a whole:
