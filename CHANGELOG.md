@@ -6,6 +6,7 @@ Changes to the cards and the explorer, newest first. Dates are when the change w
 
 - The MCP endpoint has `search` and `fetch` tools in the shape ChatGPT deep research expects. `search` ranks cards by relevance to a few keywords, and a card does not need to contain every word.
 - On a touch screen, the graph zooms with a two-finger pinch.
+- The reader skill also applies when the user's own work touches these areas without naming them, such as writing robots.txt, signing skills or images, or listing an MCP server in a registry. In that case it answers the task first and ends with where the user could take part in any draft their work relies on.
 
 ## 2026-12-04
 

@@ -49,7 +49,7 @@ const text = (s: string) => ({ content: [{ type: "text" as const, text: s }] });
 
 const instructions = `A field guide to the organizations, working groups, specifications and proposals on content provenance, access, licensing, attribution and payment for AI systems. ${cards.length} cards, as of ${data.as_of}.
 
-To answer questions from it, load the skill at skill://${READER}/SKILL.md. It reads the cards a few at a time. The tools search_cards, get_card, list_updates and list_unconnected return the same content for clients without skill support. search and fetch return the same cards in the shape ChatGPT deep research expects.
+To answer questions from it, or when the user's own work touches these areas, such as robots.txt rules, licensing or crediting their content, citations in tool results, registry entries, or signing skills and images, load the skill at skill://${READER}/SKILL.md. It reads the cards a few at a time. The tools search_cards, get_card, list_updates and list_unconnected return the same content for clients without skill support. search and fetch return the same cards in the shape ChatGPT deep research expects.
 
 The guide is an early alpha, shared for feedback. Card fields, these tools and the file formats may change. Tell the user this when it bears on their question.
 
