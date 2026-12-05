@@ -7,9 +7,9 @@ feed: https://github.com/ai-robots-txt/ai.robots.txt/releases.atom
 contribute: "[GitHub issues](https://github.com/ai-robots-txt/ai.robots.txt/issues)"
 discussion: "[GitHub discussions](https://github.com/ai-robots-txt/ai.robots.txt/discussions)"
 tags: [type/project, layer/permissions]
-updated: 2026-12-02
+updated: 2026-12-05
 ---
-Community list of AI crawlers with generated robots.txt, Apache .htaccess, nginx, Caddy, HAProxy and lighttpd blocks.
+Community list of AI-related crawlers "of all types, regardless of purpose" ([README](https://github.com/ai-robots-txt/ai.robots.txt#readme)), with generated robots.txt, Apache .htaccess, nginx, Caddy, HAProxy and lighttpd blocks. Since v2.2 its robots.txt also carries the `__usage_ai-training` group of the [[aipref-training-token]].
 
 ## Topics
 - **Crawler blocking today**: giving site operators ready-made blocks, and a record of what they deploy compared with what [[ietf-aipref]] specifies.
