@@ -1,6 +1,6 @@
 ---
 name: content-provenance-field-guide
-description: Answer questions about who is working on content provenance, access preferences, licensing, attribution and payment for AI systems, from a maintained field guide of cards for the standards bodies, working groups, specifications and proposals involved (C2PA, IETF AIPREF, RSL, CC Signals, Content Telemetry, x402 and the MCP proposals among them). Use when asked what one of these efforts is, who owns it, how efforts relate, what changed recently, or where to take part.
+description: Answer questions about who is working on content provenance, access preferences, licensing, attribution and payment for AI systems, from a maintained field guide of cards for the standards bodies, working groups, specifications and proposals involved (C2PA, IETF AIPREF, RSL, CC Signals, Content Telemetry, x402 and the MCP proposals among them). Use when asked what one of these efforts is, who owns it, how efforts relate, what changed recently, or where to take part. Also use when the user's own work touches these areas without naming them, such as writing robots.txt or AI crawler rules, publishing writing, images or data they want credited, licensed or kept out of AI training, putting source or license details in tool results, describing an MCP server, skill or plugin for a registry or catalog, signing skills, plugins or images, or letting an agent pay for content or API calls. The guide says what is settled, what is still a draft, and where the user could take part.
 ---
 
 # Content provenance field guide
@@ -28,6 +28,15 @@ Read as little as the question needs.
 - Give the card's `Updated` date with any status you quote.
 - If no card covers the question, say so. Do not fill the gap from memory as if it came from the guide.
 - If something is missing or out of date, the `content-provenance-field-guide-contributor` skill explains how to suggest a change.
+
+## When the user's own work touches an effort
+
+Sometimes the guide is relevant to a task the user is doing, such as a robots.txt, a registry entry or a signing step, and they have not asked about the efforts themselves.
+
+- Do the task first. Use the cards for what the task needs, such as which signals are settled and which are drafts, with the card's `Updated` date.
+- If an effort the task relies on is still a draft or proposal, and the card has a `Contribute`, `Discussion` or `Meetings` line, end with one or two sentences on where the user could take part. Their work is the kind of implementation report that drafts need.
+- If `references/matches.md` pairs that card with another one that the user's work also touches, mention the pair and say it is the guide's suggestion.
+- Keep this to the end of the answer, in a few sentences. The user asked for the task, not a survey.
 
 ## Who should talk
 
