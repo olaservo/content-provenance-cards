@@ -6,6 +6,7 @@ Changes to the cards and the explorer, newest first. Dates are when the change w
 
 - The MCP endpoint has `search` and `fetch` tools in the shape ChatGPT deep research expects. `search` ranks cards by relevance to a few keywords, and a card does not need to contain every word.
 - On a touch screen, the graph zooms with a two-finger pinch.
+- `smoke/find.mjs` checks that `search_cards` finds each smoke question's cards with the phrases a reader would use, and the Build workflow reports the result on every pull request.
 - `search_cards` matches words in any form, so "training" also finds cards that say `ai-train`, and returns up to 40 cards by default. Cards that only mention the words are ranked by relevance. `search` matches word forms the same way.
 - The [[cc-signals]], [[ai-robots-txt]] and [[w3c-tdmrep]] summaries say how each one relates to AI training.
 - The contributor and reviewer skills ask for summaries written in the words a reader would search for.

@@ -22,3 +22,7 @@ jobs:
             while IFS= read -r line; do echo "::error::$line"; done < warnings.txt
             exit 1
           fi
+      - name: Findability
+        run: |
+          npm ci --prefix worker --omit=dev --ignore-scripts
+          node smoke/find.mjs || echo "::warning::Some smoke questions do not find all their cards with search_cards. See the job summary."
