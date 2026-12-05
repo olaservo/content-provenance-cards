@@ -9,9 +9,9 @@ status: CG Final Report version 3 (2024-05-10); last push 2026-09
 contribute: "[join the community group](https://www.w3.org/community/tdmrep/join), [GitHub issues](https://github.com/w3c-cg/tdm-reservation-protocol/issues)"
 discussion: "[public-tdmrep mailing list](https://lists.w3.org/Archives/Public/public-tdmrep/)"
 tags: [type/group, layer/permissions, layer/licensing]
-updated: 2026-12-04
+updated: 2026-12-05
 ---
-The EU DSM Article 4 text and data mining opt-out: `tdm-reservation` and `tdm-policy` by HTTP header, HTML meta or `/.well-known/tdmrep.json`.
+The EU DSM Article 4 text and data mining opt-out, the reservation that keeps content out of AI training under EU law ([[eu-ai-act-gpai-code]]): `tdm-reservation` and `tdm-policy` by HTTP header, HTML meta or `/.well-known/tdmrep.json`.
 
 ## Topics
 - **EU TDM opt-out**: a machine-readable text and data mining reservation that satisfies EU DSM Article 4.
