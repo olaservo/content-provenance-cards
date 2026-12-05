@@ -11,7 +11,7 @@ discussion: "[public-tdmrep mailing list](https://lists.w3.org/Archives/Public/p
 tags: [type/group, layer/permissions, layer/licensing]
 updated: 2026-12-05
 ---
-The EU DSM Article 4 text and data mining opt-out, the reservation that keeps content out of AI training under EU law ([[eu-ai-act-gpai-code]]): `tdm-reservation` and `tdm-policy` by HTTP header, HTML meta or `/.well-known/tdmrep.json`.
+The EU DSM Article 4 text and data mining opt-out, an exception the Commission says "is relevant in the context of AI training" ([consultation FAQ](https://digital-strategy.ec.europa.eu/en/faqs/stakeholder-consultation-ai-and-copyright-compliance)): `tdm-reservation` and `tdm-policy` by HTTP header, HTML meta or `/.well-known/tdmrep.json`.
 
 ## Topics
 - **EU TDM opt-out**: a machine-readable text and data mining reservation that satisfies EU DSM Article 4.

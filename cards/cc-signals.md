@@ -9,7 +9,7 @@ discussion: "[GitHub discussions](https://github.com/creativecommons/cc-signals/
 tags: [type/specification, layer/permissions, layer/attribution]
 updated: 2026-12-05
 ---
-Preference signals for AI reuse with terms attached, applied to a category such as AI training, generative AI training or search: Credit, Credit + Direct Contribution, Credit + Ecosystem Contribution, Credit + Open. Layered on [[ietf-aipref]] vocabulary. A site that only wants to opt out of training uses AIPREF and needs no CC signal. That is the 2025 GitHub draft. CC's [page](https://creativecommons.org/ai-and-the-commons/cc-signals/) now describes a framework of legal tools and norms with two components, SourceConnection and ShareBack.
+Preference signals for AI reuse with terms attached: Credit, Credit + Direct Contribution, Credit + Ecosystem Contribution, Credit + Open. Layered on [[ietf-aipref]] vocabulary. The [README](https://github.com/creativecommons/cc-signals#readme) applies a signal to a category such as AI Training, Generative AI Training or Search, and says that to simply opt out, no CC signal is needed. That is the 2025 GitHub draft. CC's [page](https://creativecommons.org/ai-and-the-commons/cc-signals/) now describes a framework of legal tools and norms with two components, SourceConnection and ShareBack.
 
 ## Topics
 - **Reuse with reciprocity**: letting stewards allow AI reuse with terms attached, for those who do not want a plain opt-out.
