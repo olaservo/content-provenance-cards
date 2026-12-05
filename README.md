@@ -40,7 +40,7 @@ A prototype at https://content-provenance-field-guide.olahungerford.workers.dev 
 claude mcp add --transport http field-guide https://content-provenance-field-guide.olahungerford.workers.dev/mcp
 ```
 
-Other clients take the same URL as a Streamable HTTP server. A client with the [Skills over MCP extension](https://modelcontextprotocol.io/extensions/skills/overview) (`io.modelcontextprotocol/skills`) reads the [skills](#skills) from the server and needs only this URL, with no local install. Clients that don't support the extension yet can read the same skills as resources at `skill://<name>/SKILL.md`, which the server's instructions name. Every client gets the four read-only tools:
+Other clients take the same URL as a Streamable HTTP server. A client with the [Skills over MCP extension](https://modelcontextprotocol.io/extensions/skills/overview) (`io.modelcontextprotocol/skills`) reads the [skills](#skills) from the server and needs only this URL, with no local install. Clients that don't support the extension yet can read the same skills as resources at `skill://<name>/SKILL.md`, which the server's instructions name. Every client gets six read-only tools:
 
 | Tool | Returns |
 |---|---|
@@ -48,6 +48,7 @@ Other clients take the same URL as a Streamable HTTP server. A client with the [
 | `get_card` | One card as Markdown, by id. |
 | `list_updates` | Dated events from the cards' histories, newest first, optionally limited by date range, card or layer. |
 | `list_unconnected` | The pairs in `matches.md`: cards the guide compares that no primary source connects. |
+| `search` and `fetch` | The same search and cards in the shape ChatGPT deep research and company knowledge expect: `search` takes a few keywords and returns up to 10 cards, best match first, each with its id, title and Explorer URL. `fetch` returns one card's text by id. |
 
 ### Skills
 
