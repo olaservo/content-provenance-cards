@@ -2,6 +2,10 @@
 
 Changes to the cards and the explorer, newest first. Dates are when the change was made in the source repo. The site is rebuilt from it afterwards.
 
+## 2026-12-05
+
+- On a touch screen, the graph zooms with a two-finger pinch.
+
 ## 2026-12-04
 
 - Card types are now organization, group, specification, project and regulation. Working, community and interest groups are all `group`, and proposals are `specification`, with how far along each is left to `status`. [[w3c-odrl]] is a specification, since the card describes the policy language. Links and filters that use the old `type/` tags no longer match, and the MCP `search_cards` tool takes the new values.
