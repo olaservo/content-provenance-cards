@@ -1,8 +1,9 @@
 // Serves the field guide: static files from site/, Markdown for clients that ask for it,
-// and an MCP endpoint at /mcp with the skills (SEP-2640) and four read-only tools.
+// and an MCP endpoint at /mcp with the skills (SEP-2640) and six read-only tools.
 // site/ and generated/ are written by `node build.mjs --public --worker`.
 import { createMcpHandler, McpServer } from "@modelcontextprotocol/server";
 import { memorySkillFiles, SkillsExtension } from "@modelcontextprotocol/server/ext/skills";
+import MiniSearch from "minisearch";
 import * as z from "zod/v4";
 import data from "../generated/data.json";
 import skillFiles from "../generated/skills.json";
@@ -48,7 +49,7 @@ const text = (s: string) => ({ content: [{ type: "text" as const, text: s }] });
 
 const instructions = `A field guide to the organizations, working groups, specifications and proposals on content provenance, access, licensing, attribution and payment for AI systems. ${cards.length} cards, as of ${data.as_of}.
 
-To answer questions from it, load the skill at skill://${READER}/SKILL.md. It reads the cards a few at a time. The tools search_cards, get_card, list_updates and list_unconnected return the same content for clients without skill support.
+To answer questions from it, load the skill at skill://${READER}/SKILL.md. It reads the cards a few at a time. The tools search_cards, get_card, list_updates and list_unconnected return the same content for clients without skill support. search and fetch return the same cards in the shape ChatGPT deep research expects.
 
 The guide is an early alpha, shared for feedback. Card fields, these tools and the file formats may change. Tell the user this when it bears on their question.
 
@@ -176,8 +177,76 @@ const mcp = createMcpHandler(async () => {
     },
   );
 
+  // ChatGPT deep research and company knowledge call tools named search and fetch, with these
+  // shapes: https://developers.openai.com/api/docs/mcp
+  server.registerTool(
+    "search",
+    {
+      title: "Search",
+      description: "Search the field guide's cards. Works best with a few keywords, such as \"AI training opt-out\" or \"agent payment\". Returns up to 10 cards, best match first, each with an id to pass to fetch. Prefer search_cards when you can name a layer or type.",
+      inputSchema: z.object({ query: z.string().describe("A few keywords") }),
+      outputSchema: z.object({ results: z.array(z.object({ id: z.string(), title: z.string(), url: z.string() })) }),
+      annotations: { readOnlyHint: true },
+    },
+    async ({ query }) => {
+      const results = index
+        .search(query)
+        .slice(0, 10)
+        .map((r) => ({ id: r.id as string, title: byId.get(r.id)!.name, url: data.site + "#" + r.id }));
+      return { ...text(JSON.stringify({ results })), structuredContent: { results } };
+    },
+  );
+
+  server.registerTool(
+    "fetch",
+    {
+      title: "Fetch a card",
+      description: "Return one card's full text by id, as returned by search or search_cards.",
+      inputSchema: z.object({ id: z.string().describe("Card id, for example c2pa or ietf-aipref") }),
+      outputSchema: z.object({
+        id: z.string(),
+        title: z.string(),
+        text: z.string(),
+        url: z.string(),
+        metadata: z.record(z.string(), z.string()),
+      }),
+      annotations: { readOnlyHint: true },
+    },
+    async ({ id }) => {
+      const c = byId.get(id);
+      const body = files[`${READER}/references/cards/${id}.md`];
+      if (!c || body === undefined) return { ...text(`No card has the id ${id}. Use search to find one.`), isError: true };
+      const doc = { id, title: c.name, text: body, url: data.site + "#" + id, metadata: { type: c.type, layers: layersOf(c).join(", "), status: plain(c.status), updated: c.updated } };
+      return { ...text(JSON.stringify(doc)), structuredContent: doc };
+    },
+  );
+
   return server;
 });
+
+const STOP_WORDS = new Set(["a", "about", "an", "and", "any", "are", "as", "at", "be", "but", "by", "can", "could", "do", "does", "for", "from", "has", "have", "how", "i", "if", "in", "is", "it", "its", "may", "my", "of", "on", "or", "our", "should", "so", "that", "the", "their", "there", "this", "to", "was", "we", "what", "when", "where", "which", "who", "why", "will", "with", "would", "you", "your"]);
+
+// Ranks cards for a question with BM25. Name and aliases count most, then status and summary.
+const index = new MiniSearch({
+  fields: ["name", "aliases", "status", "summary", "body", "tags"],
+  extractField: (c, field) => {
+    const card = c as Card;
+    if (field === "id") return card.id;
+    if (field === "aliases") return card.aliases.join(" ");
+    if (field === "body") return card.sections.map((s) => s.text).join(" ");
+    if (field === "tags") return card.tags.join(" ");
+    return card[field as "name" | "status" | "summary"];
+  },
+  // Queries are sometimes full sentences, so common words are dropped from them and only longer
+  // words get prefix and typo matching.
+  searchOptions: {
+    boost: { name: 4, aliases: 4, status: 2, summary: 2 },
+    processTerm: (term) => (STOP_WORDS.has(term.toLowerCase()) ? null : term.toLowerCase()),
+    prefix: (term) => term.length > 4,
+    fuzzy: (term) => (term.length > 5 ? 0.2 : false),
+  },
+});
+index.addAll(cards);
 
 // "/" and "/cards/<id>" each have a Markdown twin among the static files.
 function markdownTwin(pathname: string): string | undefined {
