@@ -2,6 +2,11 @@
 
 Changes to the cards and the explorer, newest first. Dates are when the change was made in the source repo. The site is rebuilt from it afterwards.
 
+## 2026-12-06
+
+- The [[ietf-aipref]] card records that the WG vocabulary draft replaced "Proposal for an Opt-Out Vocabulary", and the [[cloudflare-content-signals]] card quotes its policy text calling a `no` signal an express reservation of rights under Article 4 of the EU text and data mining exception.
+- SeamlessAccess is on the watch list.
+
 ## 2026-12-05
 
 - The MCP endpoint has `search` and `fetch` tools in the shape ChatGPT deep research expects. `search` ranks cards by relevance to a few keywords, and a card does not need to contain every word.
