@@ -3,9 +3,8 @@
 // site/ and generated/ are written by `node build.mjs --public --worker`.
 import { createMcpHandler, McpServer } from "@modelcontextprotocol/server";
 import { memorySkillFiles, SkillsExtension } from "@modelcontextprotocol/server/ext/skills";
-import MiniSearch from "minisearch";
-import { stemmer } from "stemmer";
 import * as z from "zod/v4";
+import { DEFAULT_LIMIT, findCards, makeIndex } from "./search.ts";
 import data from "../generated/data.json";
 import skillFiles from "../generated/skills.json";
 
@@ -79,31 +78,17 @@ const mcp = createMcpHandler(async () => {
         query: z.string().optional().describe("Words to match. Every word must appear somewhere in the card, in any form, so training also matches train. Leave out to list by layer or type."),
         layer: z.enum(layers as [string, ...string[]]).optional().describe("Only cards on this layer"),
         type: z.enum(types as [string, ...string[]]).optional().describe(`Only cards of this type. ${typeText}.`),
-        limit: z.number().int().min(1).max(100).optional().describe("Most cards to return. Default 40."),
+        limit: z.number().int().min(1).max(100).optional().describe(`Most cards to return. Default ${DEFAULT_LIMIT}.`),
       }),
       annotations: { readOnlyHint: true },
     },
     async ({ query, layer, type, limit }) => {
-      const words = (query ?? "").toLowerCase().split(/\s+/).filter(Boolean);
-      // A card matches when it contains every word as typed, or every word's stem.
-      const stemHits = new Set(query ? index.search(query, { combineWith: "AND", prefix: false, fuzzy: false }).map((r) => r.id as string) : []);
-      const hits = cards.filter((c) => {
-        if (layer && !layersOf(c).includes(layer)) return false;
-        if (type && c.type !== type) return false;
-        const hay = [c.name, c.id, ...c.aliases, c.status, c.summary, ...c.sections.map((s) => s.text), ...c.tags].join(" ").toLowerCase();
-        return words.every((w) => hay.includes(w)) || stemHits.has(c.id);
-      });
+      const { words, hits, named, mentions } = findCards(index, cards, query ?? "", (c) => (!layer || layersOf(c).includes(layer)) && (!type || c.type === type));
       const line = (c: Card) => `- ${c.name} (id ${c.id}; ${[c.type, ...layersOf(c)].join(", ")})${c.status ? `: ${plain(c.status)}` : ""} ${cardUri(c.id)}`;
       const count = (n: number) => `${n} ${n === 1 ? "card" : "cards"}`;
       if (hits.length === 0) return text(`No card matches. The guide may not cover this: it has ${cards.length} cards and is not a complete list.`);
 
-      // A card named for the words is about them. A card that only mentions them may not be.
-      const isNamed = (c: Card) => words.length > 0 && words.every((w) => [c.name, c.id, ...c.aliases].join(" ").toLowerCase().includes(w));
-      const max = limit ?? 40;
-      const named = hits.filter(isNamed);
-      // Cards that only mention the words come in the order the search index ranks them.
-      const rank = new Map(index.search(query ?? "").map((r, i) => [r.id as string, i]));
-      const mentions = hits.filter((c) => !isNamed(c)).sort((a, b) => (rank.get(a.id) ?? Infinity) - (rank.get(b.id) ?? Infinity));
+      const max = limit ?? DEFAULT_LIMIT;
       const shownNamed = named.slice(0, max);
       const shownMentions = mentions.slice(0, max - shownNamed.length);
       const shown = shownNamed.length + shownMentions.length;
@@ -229,31 +214,7 @@ const mcp = createMcpHandler(async () => {
   return server;
 });
 
-const STOP_WORDS = new Set(["a", "about", "an", "and", "any", "are", "as", "at", "be", "but", "by", "can", "could", "do", "does", "for", "from", "has", "have", "how", "i", "if", "in", "is", "it", "its", "may", "my", "of", "on", "or", "our", "should", "so", "that", "the", "their", "there", "this", "to", "was", "we", "what", "when", "where", "which", "who", "why", "will", "with", "would", "you", "your"]);
-
-// Ranks cards for a question with BM25. Name and aliases count most, then status and summary.
-// Words are indexed and searched by their Porter stem, so training, trains and train match.
-const index = new MiniSearch({
-  fields: ["name", "aliases", "status", "summary", "body", "tags"],
-  extractField: (c, field) => {
-    const card = c as Card;
-    if (field === "id") return card.id;
-    if (field === "aliases") return card.aliases.join(" ");
-    if (field === "body") return card.sections.map((s) => s.text).join(" ");
-    if (field === "tags") return card.tags.join(" ");
-    return card[field as "name" | "status" | "summary"];
-  },
-  processTerm: (term) => stemmer(term.toLowerCase()),
-  // Queries are sometimes full sentences, so common words are dropped from them and only longer
-  // words get prefix and typo matching.
-  searchOptions: {
-    boost: { name: 4, aliases: 4, status: 2, summary: 2 },
-    processTerm: (term) => (STOP_WORDS.has(term.toLowerCase()) ? null : stemmer(term.toLowerCase())),
-    prefix: (term) => term.length > 4,
-    fuzzy: (term) => (term.length > 5 ? 0.2 : false),
-  },
-});
-index.addAll(cards);
+const index = makeIndex(cards);
 
 // "/" and "/cards/<id>" each have a Markdown twin among the static files.
 function markdownTwin(pathname: string): string | undefined {
