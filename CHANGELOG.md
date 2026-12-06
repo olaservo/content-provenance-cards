@@ -4,7 +4,7 @@ Changes to the cards and the explorer, newest first. Dates are when the change w
 
 ## 2026-12-06
 
-- The [[ietf-aipref]] card records that the WG vocabulary draft replaced "Proposal for an Opt-Out Vocabulary", and the [[cloudflare-content-signals]] card quotes its policy text calling a `no` signal an express reservation of rights under Article 4 of the EU text and data mining exception.
+- The [[ietf-aipref]] card records that the WG vocabulary draft was first posted as "Proposal for an Opt-Out Vocabulary", and the [[cloudflare-content-signals]] card quotes its policy text, which calls restrictions expressed through content signals express reservations of rights under Article 4 of the EU text and data mining exception.
 - SeamlessAccess is on the watch list.
 
 ## 2026-12-05
