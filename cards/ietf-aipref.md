@@ -30,4 +30,4 @@ Vocabulary for AI usage preferences and how they attach to content (`Content-Usa
 - 2026-11-17: Kevin Kelley [asked for volunteers](https://mailarchive.ietf.org/arch/msg/ai-control/mLGJnETEzXfUug-xJfjRnY27LvY/) for an attachment design team, at the chairs' request, to report before the next interim.
 - 2026-09-14: vocab-08 posted, without consensus.
 - 2026-08-19: attach-05 posted.
-- 2025-04-30: [draft-ietf-aipref-vocab-00](https://datatracker.ietf.org/doc/draft-ietf-aipref-vocab/00/), the WG vocabulary draft, posted as "Proposal for an Opt-Out Vocabulary". It replaces draft-keller-aipref-vocab.
+- 2025-05-01: [draft-ietf-aipref-vocab-00](https://datatracker.ietf.org/doc/draft-ietf-aipref-vocab/00/), the WG vocabulary draft, posted as "Proposal for an Opt-Out Vocabulary". It replaces draft-keller-aipref-vocab.
