@@ -2,6 +2,10 @@
 
 Changes to the cards and the explorer, newest first. Dates are when the change was made in the source repo. The site is rebuilt from it afterwards.
 
+## 2026-12-06
+
+- The reader skill's description covers questions from someone who knows one effort, or has read an article about one, asking who else works on the problem, who to talk to or how to join in.
+
 ## 2026-12-05
 
 - The MCP endpoint has `search` and `fetch` tools in the shape ChatGPT deep research expects. `search` ranks cards by relevance to a few keywords, and a card does not need to contain every word.
