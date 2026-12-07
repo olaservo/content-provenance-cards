@@ -6,6 +6,7 @@ Changes to the cards and the explorer, newest first. Dates are when the change w
 
 - The [[ietf-aipref]] card records that the WG vocabulary draft was first posted as "Proposal for an Opt-Out Vocabulary", and the [[cloudflare-content-signals]] card quotes its policy text, which calls restrictions expressed through content signals express reservations of rights under Article 4 of the EU text and data mining exception.
 - SeamlessAccess is on the watch list.
+- The MCP endpoint's instructions depend on what the client declares. A client that declares the Skills extension is told to load the skill. Other clients are told to use the tools, and to read the skill's `SKILL.md` first if they can read MCP resources.
 - The reader skill's description covers questions from someone who knows one effort, or has read an article about one, asking who else works on the problem, who to talk to or how to join in.
 
 ## 2026-12-05
