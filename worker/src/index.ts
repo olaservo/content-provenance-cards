@@ -2,7 +2,7 @@
 // and an MCP endpoint at /mcp with the skills (SEP-2640) and six read-only tools.
 // site/ and generated/ are written by `node build.mjs --public --worker`.
 import { createMcpHandler, McpServer } from "@modelcontextprotocol/server";
-import { memorySkillFiles, SKILLS_EXTENSION_ID, SkillsExtension } from "@modelcontextprotocol/server/ext/skills";
+import { memorySkillFiles, SkillsExtension } from "@modelcontextprotocol/server/ext/skills";
 import * as z from "zod/v4";
 import { DEFAULT_LIMIT, findCards, makeIndex } from "./search.ts";
 import data from "../generated/data.json";
@@ -47,40 +47,13 @@ const plain = (s: string) => s.replace(/\[\[([^\]|#]+)(?:#[^\]|]*)?(?:\|([^\]]*)
 const cardUri = (id: string) => `skill://${READER}/references/cards/${id}.md`;
 const text = (s: string) => ({ content: [{ type: "text" as const, text: s }] });
 
-const about = `A field guide to the organizations, working groups, specifications and proposals on content provenance, access, licensing, attribution and payment for AI systems. ${cards.length} cards, as of ${data.as_of}.`;
-const when = "To answer questions from it, or when the user's own work touches these areas, such as robots.txt rules, licensing or crediting their content, citations in tool results, registry entries, or signing skills and images,";
-const alpha = "The guide is an early alpha, shared for feedback. Card fields, these tools and the file formats may change. Tell the user this when it bears on their question.";
+const instructions = `A field guide to the organizations, working groups, specifications and proposals on content provenance, access, licensing, attribution and payment for AI systems. ${cards.length} cards, as of ${data.as_of}.
 
-// For clients that declare the Skills extension (SEP-2640) in their capabilities.
-const skillInstructions = `${about}
+To answer questions from it, or when the user's own work touches these areas, such as robots.txt rules, licensing or crediting their content, citations in tool results, registry entries, or signing skills and images, load the skill at skill://${READER}/SKILL.md. It reads the cards a few at a time. The tools search_cards, get_card, list_updates and list_unconnected return the same content for clients without skill support. search and fetch return the same cards in the shape ChatGPT deep research expects.
 
-${when} load the skill at skill://${READER}/SKILL.md. It reads the cards a few at a time. The tools search_cards, get_card, list_updates and list_unconnected return the same content for clients without skill support. search and fetch return the same cards in the shape ChatGPT deep research expects.
-
-${alpha}
+The guide is an early alpha, shared for feedback. Card fields, these tools and the file formats may change. Tell the user this when it bears on their question.
 
 To report a wrong, stale or missing card, or a problem with these tools, load skill://${FEEDBACK}/SKILL.md. It files a GitHub issue with the user's own account. Clients without skill support can open an issue at https://github.com/olaservo/content-provenance-cards/issues. To suggest a new card or a correction as a pull request, see skill://${CONTRIBUTOR}/SKILL.md.`;
-
-// For clients that do not declare it. SEP-2133 has servers check client capabilities and fall back to core behaviour.
-const toolInstructions = `${about}
-
-${when} use the tools: search_cards finds cards, get_card reads one, list_updates lists recent changes and list_unconnected lists efforts on the same problem that do not reference each other. search and fetch return the same cards in the shape ChatGPT deep research expects. If you can read MCP resources, read skill://${READER}/SKILL.md first. It says how to answer from the cards.
-
-${alpha}
-
-To report a wrong, stale or missing card, or a problem with these tools, open an issue at https://github.com/olaservo/content-provenance-cards/issues. To suggest a new card or a correction as a pull request, see skill://${CONTRIBUTOR}/SKILL.md.`;
-
-// Requests whose client declared the Skills extension. Instructions go out only in the
-// initialize and server/discover results, so only those requests are checked.
-const declaresSkills = new WeakSet<Request>();
-const CLIENT_CAPABILITIES = "io.modelcontextprotocol/clientCapabilities";
-
-function clientExtensions(message: unknown): Record<string, unknown> | undefined {
-  if (!message || typeof message !== "object") return undefined;
-  const { method, params } = message as { method?: string; params?: Record<string, any> };
-  if (method === "initialize") return params?.capabilities?.extensions;
-  if (method === "server/discover") return params?._meta?.[CLIENT_CAPABILITIES]?.extensions;
-  return undefined;
-}
 
 // The catalog is the same for every request, so it is built once per isolate.
 let catalog: ReturnType<typeof SkillsExtension.load> | undefined;
@@ -92,8 +65,7 @@ function skills() {
   return catalog;
 }
 
-const mcp = createMcpHandler(async (ctx) => {
-  const instructions = ctx.requestInfo && declaresSkills.has(ctx.requestInfo) ? skillInstructions : toolInstructions;
+const mcp = createMcpHandler(async () => {
   const server = new McpServer({ name: READER, title: data.title, version: data.as_of || "0" }, { instructions });
   (await skills()).attach(server);
 
@@ -285,16 +257,7 @@ export default {
     // The endpoint is public and read-only, so any origin may call it.
     if (url.pathname === "/mcp") {
       if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: CORS });
-      let parsedBody: unknown;
-      if (request.method === "POST") {
-        try {
-          parsedBody = await request.clone().json();
-        } catch {
-          // Left for the handler, which answers a parse error.
-        }
-        if (clientExtensions(parsedBody)?.[SKILLS_EXTENSION_ID] !== undefined) declaresSkills.add(request);
-      }
-      return withHeaders(await mcp.fetch(request, parsedBody === undefined ? undefined : { parsedBody }), CORS);
+      return withHeaders(await mcp.fetch(request), CORS);
     }
 
     const twin = markdownTwin(url.pathname);
