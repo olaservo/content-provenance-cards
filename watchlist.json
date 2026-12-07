@@ -81,5 +81,12 @@
   "news": "https://github.com/atlanai/ai-registry/releases",
   "feed": "https://github.com/atlanai/ai-registry/releases.atom",
   "note": "Apache 2.0 spec (https://github.com/atlanai/ai-registry/blob/main/spec/file-spec.md) for registries of skills, agents and MCP servers, with sha256 content digests and a metadata.source provenance field. Proposed to AAIF on 2026-11-27 (https://github.com/aaif/project-proposals/issues/75). Not a card until it is accepted or adopted beyond Atlan"
+ },
+ {
+  "id": "seamlessaccess",
+  "name": "SeamlessAccess",
+  "news": "https://seamlessaccess.org/news",
+  "feed": "https://seamlessaccess.org/feed",
+  "note": "Federated sign-in to scholarly content. Its federated identity initiative for library e-resources names AI research tools only as a reason for the work: https://seamlessaccess.org/advancing-fed-id-charter"
  }
 ]
