@@ -2,6 +2,10 @@
 
 Changes to the cards and the explorer, newest first. Dates are when the change was made in the source repo. The site is rebuilt from it afterwards.
 
+## 2026-12-07
+
+- The [[mcp-sep-3094-citations]] card records the Core Primitives WG's 2026-12-07 plan to draft a problem statement and proposal in the WG, then present it to the core maintainers.
+
 ## 2026-12-06
 
 - The [[ietf-aipref]] card records that the WG vocabulary draft was first posted as "Proposal for an Opt-Out Vocabulary", and the [[cloudflare-content-signals]] card quotes its policy text, which calls restrictions expressed through content signals express reservations of rights under Article 4 of the EU text and data mining exception.
