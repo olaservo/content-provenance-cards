@@ -2,6 +2,12 @@
 
 Changes to the cards and the explorer, newest first. Dates are when the change was made in the source repo. The site is rebuilt from it afterwards.
 
+## 2026-12-08
+
+- The [[ai-robots-txt]] card records v2.3, released 2026-12-06, which adds GeneralRetrievalBot, Sofya bot and FreeSerpAIBot and excludes `__usage_ai-training` from the generated server configs.
+- The [[getftr]] card lists GetFTR's integration on the Annals of Internal Medicine platform, announced 2026-12-04, under In use.
+- The [[iptc]] card records the 2026-12-07 release of ninjs 3.3, 2.4 and 1.8, which add a `contentDigitised` property and a rendition `extensions` object.
+
 ## 2026-12-07
 
 - From the AAIF newsletter of 2026-12-07: the [[oidf-aauth-wg]] card records the six drafts adopted on 2026-11-30, and the [[w3c-agentic-web-wg]] card the rewritten mission, Out of Scope list and Scope of the draft charter, the WebMCP generic tool calling explainer and Shopify's post on agent identity. The [[ucp]] card records the catalog feed capability, [[x402]] Circle's Funded Agent Index, [[mcp-registry]] release v1.8.22, [[mcp-skills-extension]] links to the ext-skills implementations list and the extension support matrix in place of individual implementations, and [[mcp-enterprise-managed-authorization]] the experimental Workload Identity Federation extension.
