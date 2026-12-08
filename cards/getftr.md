@@ -7,7 +7,7 @@ news: https://www.getfulltextresearch.com/blog
 feed: https://www.getfulltextresearch.com/feed
 status: MCP service available to partners and developers since January 2026
 tags: [type/project, layer/permissions, medium/text]
-updated: 2026-12-02
+updated: 2026-12-08
 ---
 A service that asks the publisher whether a given user is entitled to a given article and returns a link to the right version. It is funded by participating publishers and free for discovery tools to integrate. Since January 2026 AI tools can call it over [[mcp]].
 
@@ -21,6 +21,7 @@ A service that asks the publisher whether a given user is entitled to a given ar
 
 ## In use
 - The [MCP service](https://docs.getfulltextresearch.com/latest/integrators/mcp-service) is at `https://mcp.prod.getft.io/mcp` and needs a GetFTR API key. Both tools are marked Available (docs read 2026-11-16).
+- GetFTR has been integrated into the platform of Annals of Internal Medicine, the American College of Physicians journal, which is also a publisher partner ([GetFTR, 2026-12-04](https://www.getfulltextresearch.com/annals-of-internal-medicine)).
 
 ## History
 - 2026-01: [MCP capability](https://www.getfulltextresearch.com/getftr-enables-ai-tools-to-check-access-rights-for-academic-content) announced for AI tools.
