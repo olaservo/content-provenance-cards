@@ -4,6 +4,7 @@ Changes to the cards and the explorer, newest first. Dates are when the change w
 
 ## 2026-12-07
 
+- New card: [[poppy]], the Personal Agent Protocol, on how a personal agent identifies itself to a company and what the company lets it do. The [[ietf-web-bot-auth]] and [[ucp]] cards link to it.
 - The [[mcp-sep-3094-citations]] card records the Core Primitives WG's 2026-12-07 plan to draft a problem statement and proposal in the WG, then present it to the core maintainers.
 
 ## 2026-12-06

@@ -9,12 +9,15 @@ status: Governing Council of Google, Shopify and Stripe; no foundation home; lat
 contribute: "[GitHub issues](https://github.com/Universal-Commerce-Protocol/ucp/issues)"
 discussion: "[GitHub discussions](https://github.com/Universal-Commerce-Protocol/ucp/discussions)"
 tags: [type/specification, layer/payments]
-updated: 2026-12-01
+updated: 2026-12-07
 ---
 Merchant commerce protocol. [[openattribution]] has an `org.openattribution.telemetry` vendor extension for it.
 
 ## Topics
 - **Cross-merchant commerce**: agent commerce across merchants, compared with [[acp]] in [[aaif-agentic-commerce-wg]].
+
+## Related
+- [[poppy]] has a UCP extension: Poppy identifies the personal agent and signs the user in, and UCP handles carts, checkout and payment ([extension](https://personalagentprotocol.org/docs/extensions/ucp), read 2026-12-07).
 
 ## History
 - 2026-11-20: Nominations opened for Regional Domain Working Groups for APAC, EMEA and LATAM, sponsored by the Shopping and Payments Tech Councils. Each runs for eight weeks after the Governing Council approves its charter and roster ([ucp#1120](https://github.com/Universal-Commerce-Protocol/ucp/discussions/1120)).
