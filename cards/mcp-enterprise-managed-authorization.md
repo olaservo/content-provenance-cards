@@ -9,7 +9,7 @@ contribute: "[ext-auth issues](https://github.com/modelcontextprotocol/ext-auth/
 discussion: "[Discord #auth-ig](https://discord.com/channels/1358869848138059966/1360835991749001368)"
 meetings: "[community calendar: auth-ig](https://meet.modelcontextprotocol.io/tag/auth-ig)"
 tags: [type/specification, venue/mcp, layer/identity, layer/permissions]
-updated: 2026-12-02
+updated: 2026-12-07
 ---
 An MCP authorization extension (`io.modelcontextprotocol/enterprise-managed-authorization`) that lets an organization's identity provider decide which MCP servers its users can reach. The user signs in once. The client exchanges that sign-in at the identity provider for an Identity Assertion JWT Authorization Grant (ID-JAG), and the MCP server's authorization server exchanges the grant for an access token.
 
@@ -22,6 +22,7 @@ An MCP authorization extension (`io.modelcontextprotocol/enterprise-managed-auth
 ## Related
 - Written for corporate identity providers. The Authorization IG charter lists Okta, Entra ID, Ping and Keycloak.
 - The 2026-06-18 announcement names Anthropic, Microsoft and Okta as adopters.
+- A separate experimental extension, Workload Identity Federation, covers an MCP client that runs as a workload and acts as itself, not for a user. It gets an access token from a Workload Authorization Grant with no client registration ([ext-auth#42](https://github.com/modelcontextprotocol/ext-auth/pull/42), merged 2026-12-04).
 
 ## Compare
 - [[getftr]] answers whether a user's institution is entitled to an article, which this extension leaves to the server. Its MCP service authenticates with an API key (docs read 2026-11-16). Neither names the other (searched 2026-11-16).
