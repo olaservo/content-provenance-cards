@@ -4,6 +4,7 @@ Changes to the cards and the explorer, newest first. Dates are when the change w
 
 ## 2026-12-08
 
+- The [[poppy]] card says Sierra and Meta are developing the protocol with industry partners, calls poppy-agent a community SDK as its README does, and links sources for its 2026-12-01 and 2026-10-09 History bullets.
 - The [[ai-robots-txt]] card records v2.3, released 2026-12-06, which adds GeneralRetrievalBot, Sofya bot and FreeSerpAIBot and excludes `__usage_ai-training` from the generated server configs.
 - The [[getftr]] card lists GetFTR's integration on the Annals of Internal Medicine platform, announced 2026-12-04, under In use.
 - The [[iptc]] card records the 2026-12-07 release of ninjs 3.3, 2.4 and 1.8, which add a `contentDigitised` property and a rendition `extensions` object.
