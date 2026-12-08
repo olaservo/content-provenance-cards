@@ -20,6 +20,7 @@ Merchant commerce protocol. [[openattribution]] has an `org.openattribution.tele
 - [[poppy]] has a UCP extension: Poppy identifies the personal agent and signs the user in, and UCP handles carts, checkout and payment ([extension](https://personalagentprotocol.org/docs/extensions/ucp), read 2026-12-07).
 
 ## History
+- 2026-12-01: A feed capability (`dev.ucp.common.feed`) lets a business publish its catalog as point-in-time files, such as a daily base feed and an hourly price feed, for platforms to index offline ([ucp#866](https://github.com/Universal-Commerce-Protocol/ucp/pull/866)).
 - 2026-11-20: Nominations opened for Regional Domain Working Groups for APAC, EMEA and LATAM, sponsored by the Shopping and Payments Tech Councils. Each runs for eight weeks after the Governing Council approves its charter and roster ([ucp#1120](https://github.com/Universal-Commerce-Protocol/ucp/discussions/1120)).
 - 2026-11-14: Nominations opened until 2026-11-27 for the [B2B Procurement](https://github.com/Universal-Commerce-Protocol/ucp/discussions/1094) and [Local Services](https://github.com/Universal-Commerce-Protocol/ucp/discussions/1093) Tech Councils.
 - 2026-11-11: Shopify [deprecated](https://shopify.dev/changelog/posts/storefront-mcp-policies-and-faqs-tool-is-being-deprecated-in-favor-of-ucp-mcp-ask-tool) its Storefront MCP `search_shop_policies_and_faqs` tool in favour of the UCP MCP `ask_business` tool, with migration due by 2027-01-15.
