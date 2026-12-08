@@ -2,6 +2,12 @@
 
 Changes to the cards and the explorer, newest first. Dates are when the change was made in the source repo. The site is rebuilt from it afterwards.
 
+## 2026-12-08
+
+- The [[ai-robots-txt]] card records v2.3, released 2026-12-06, which adds GeneralRetrievalBot, Sofya bot and FreeSerpAIBot and excludes `__usage_ai-training` from the generated server configs.
+- The [[getftr]] card lists GetFTR's integration on the Annals of Internal Medicine platform, announced 2026-12-04, under In use.
+- The [[iptc]] card records the 2026-12-07 release of ninjs 3.3, 2.4 and 1.8, which add a `contentDigitised` property and a rendition `extensions` object.
+
 ## 2026-12-07
 
 - New card: [[poppy]], the Personal Agent Protocol, on how a personal agent identifies itself to a company and what the company lets it do. The [[ietf-web-bot-auth]] and [[ucp]] cards link to it.
