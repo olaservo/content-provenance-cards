@@ -3,7 +3,7 @@ name: OpenID Foundation AAuth Working Group
 aliases: [AAuth, Agent Auth]
 type: group
 website: https://openid.net/wg/aauth/
-status: Launched 2026-11-24; adopted six drafts at its first meeting on 2026-11-30, each in its own repository under the openid organization; meets weekly, next on 2026-12-14; Implementers Drafts planned from Q1 2027 (HTTP Signature Keys) and Q2 2027 (AAuth Protocol)
+status: Launched 2026-11-24; adopted six drafts at its first meeting on 2026-11-30, each in its own repository under the openid organization; Implementers Drafts planned from Q1 2027 (HTTP Signature Keys) and Q2 2027 (AAuth Protocol)
 contribute: "[GitHub](https://github.com/openid/aauth)"
 discussion: "[mailing list](https://lists.openid.net/mailman/listinfo/openid-specs-aauth)"
 meetings: "[meeting agendas](https://github.com/openid/aauth/tree/main/meetings)"
