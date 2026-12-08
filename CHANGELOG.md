@@ -5,6 +5,7 @@ Changes to the cards and the explorer, newest first. Dates are when the change w
 ## 2026-12-07
 
 - From the AAIF newsletter of 2026-12-07: the [[oidf-aauth-wg]] card records the six drafts adopted on 2026-11-30, and the [[w3c-agentic-web-wg]] card the rewritten mission, Out of Scope list and Scope of the draft charter, the WebMCP generic tool calling explainer and Shopify's post on agent identity. The [[ucp]] card records the catalog feed capability, [[x402]] Circle's Funded Agent Index, [[mcp-registry]] release v1.8.22, [[mcp-skills-extension]] links to the ext-skills implementations list and the extension support matrix in place of individual implementations, and [[mcp-enterprise-managed-authorization]] the experimental Workload Identity Federation extension.
+- New card: [[poppy]], the Personal Agent Protocol, on how a personal agent identifies itself to a company and what the company lets it do. The [[ietf-web-bot-auth]] and [[ucp]] cards link to it.
 - The [[mcp-sep-3094-citations]] card records the Core Primitives WG's 2026-12-07 plan to draft a problem statement and proposal in the WG, then present it to the core maintainers.
 
 ## 2026-12-06

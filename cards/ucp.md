@@ -16,6 +16,9 @@ Merchant commerce protocol. [[openattribution]] has an `org.openattribution.tele
 ## Topics
 - **Cross-merchant commerce**: agent commerce across merchants, compared with [[acp]] in [[aaif-agentic-commerce-wg]].
 
+## Related
+- [[poppy]] has a UCP extension: Poppy identifies the personal agent and signs the user in, and UCP handles carts, checkout and payment ([extension](https://personalagentprotocol.org/docs/extensions/ucp), read 2026-12-07).
+
 ## History
 - 2026-12-01: A feed capability (`dev.ucp.common.feed`) lets a business publish its catalog as point-in-time files, such as a daily base feed and an hourly price feed, for platforms to index offline ([ucp#866](https://github.com/Universal-Commerce-Protocol/ucp/pull/866)).
 - 2026-11-20: Nominations opened for Regional Domain Working Groups for APAC, EMEA and LATAM, sponsored by the Shopping and Payments Tech Councils. Each runs for eight weeks after the Governing Council approves its charter and roster ([ucp#1120](https://github.com/Universal-Commerce-Protocol/ucp/discussions/1120)).
