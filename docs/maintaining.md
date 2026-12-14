@@ -65,7 +65,7 @@ The plugin's version is the newest date in the cards or the changelog, then the 
 
 ## Releases
 
-The `weekly-release` workflow runs each Tuesday at 22:00 UTC, after the [feed watch](#feed-watch), and can be started by hand. When `main` has changed since the last release, it builds with `--public` and creates a GitHub pre-release tagged `vYYYY-MM-DD-alpha`. The notes open with the alpha caveat, give the card count and the plugin version, and copy the changelog entries added since the previous tag. `cards.json` and `cards.md` are attached. Releases are pre-releases while the guide is in alpha, so none shows as Latest. The plugin keeps its own version, which changes on every publish.
+The `weekly-release` workflow runs each Tuesday at 22:00 UTC, after the [feed watch](#feed-watch), and can be started by hand. When `main` has changed since the last release, it builds with `--public` and creates a GitHub pre-release tagged `vYYYY-MM-DD-alpha`. The notes open with the alpha caveat, give the card count and the plugin version, and copy the changelog entries dated on or after the previous tag that were not in the changelog at that tag. `cards.json` and `cards.md` are attached. Releases are pre-releases while the guide is in alpha, so none shows as Latest. The plugin keeps its own version, which changes on every publish.
 
 ## Feed watch
 

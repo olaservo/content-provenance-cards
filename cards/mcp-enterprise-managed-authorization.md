@@ -4,7 +4,7 @@ aliases: [SEP-990, EMA, ID-JAG]
 type: specification
 website: https://modelcontextprotocol.io/extensions/auth/enterprise-managed-authorization
 part_of: "[[mcp]]"
-status: Stable since 2026-06-18; tested in the OpenID Foundation and Gartner interoperability event, with results published 2026-12-08; AWS Sign-In supports it for AWS MCP Server since 2026-11-25; its interest group was folded into the Authorization IG on 2026-08-17
+status: Stable since 2026-06-18; tested in the OpenID Foundation and Gartner interoperability test, with results published 2026-12-08; AWS Sign-In supports it for AWS MCP Server since 2026-11-25; its interest group was folded into the Authorization IG on 2026-08-17
 contribute: "[ext-auth issues](https://github.com/modelcontextprotocol/ext-auth/issues), [Authorization IG charter](https://modelcontextprotocol.io/community/interest-groups/auth)"
 discussion: "[Discord #auth-ig](https://discord.com/channels/1358869848138059966/1360835991749001368)"
 meetings: "[community calendar: auth-ig](https://meet.modelcontextprotocol.io/tag/auth-ig)"

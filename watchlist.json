@@ -94,7 +94,7 @@
   "name": "Craft Sharing Protocol",
   "news": "https://github.com/craftsharingprotocol/craftsharingprotocol/tags",
   "feed": "https://github.com/craftsharingprotocol/craftsharingprotocol/tags.atom",
-  "note": "ServiceNow's Apache 2.0 spec for sharing lessons from real work between agents, public since 2026-12-09. Each craft carries a required provenance list of who created and revised it, which the spec says does not authenticate anyone (https://github.com/craftsharingprotocol/craftsharingprotocol/blob/main/specification/spec/data-model.md). Not a card until it is implemented or adopted beyond ServiceNow"
+  "note": "ServiceNow's Apache 2.0 spec for sharing lessons from real work between agents, public since 2026-12-09. Each craft carries a required provenance list of who created and revised it, which the spec says does not authenticate anyone (https://github.com/craftsharingprotocol/craftsharingprotocol/blob/main/specification/spec/data-model.md). Its feed lists version tags, which the feed watch skips unless they name a card, so check it by hand. Not a card until it is implemented or adopted beyond ServiceNow"
  },
  {
   "id": "agentic-commerce-commons",

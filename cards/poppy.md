@@ -30,7 +30,7 @@ Open protocol that Sierra and Meta are developing with industry partners ([Sierr
 - [poppy-agent 2.0.0](https://github.com/descope/poppy-agent/releases/tag/poppy-agent-v2.0.0) (2026-12-01), a TypeScript SDK for personal agents in Descope's GitHub organization, which its [README](https://github.com/descope/poppy-agent) calls a community SDK. The release implements version 3 of the Operations extension.
 
 ## History
-- 2026-12-14: Assertion Sign-In published as a proposed [RFC](https://personalagentprotocol.org/docs/rfcs/assertion-sign-in) against draft 1.1. A personal agent would sign a user in with an ID-JAG from an issuer the company trusts, without sending the user to the company's page. The RFC says it is not part of the specification.
+- 2026-12-14: Assertion Sign-In published as a proposed [RFC](https://personalagentprotocol.org/docs/rfcs/assertion-sign-in) against draft 1.1. A personal agent would sign a user in with an ID-JAG from an issuer the company trusts, usually without sending the user to the company's page. By default the user signs in there the first time. The RFC says it is not part of the specification.
 - 2026-12-02: Draft 1.1 merged optional version lists in the agent's metadata document ([#106](https://github.com/personal-agent-protocol/personal-agent-protocol/pull/106)) and `tos_uri` links to terms of service ([#110](https://github.com/personal-agent-protocol/personal-agent-protocol/pull/110)).
 - 2026-12-01: poppy-agent 2.0.0 released, in which an approval records whether the user or the agent approved ([release](https://github.com/descope/poppy-agent/releases/tag/poppy-agent-v2.0.0)).
 - 2026-11-14: Version 1.0 published ([changelog](https://personalagentprotocol.org/docs/changelog)).
