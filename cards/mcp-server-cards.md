@@ -8,7 +8,7 @@ status: SEP-2127 is Final and its PR merged 2026-10-06; SEP-3392 (merged 2026-10
 contribute: "[ext-server-card issues](https://github.com/modelcontextprotocol/ext-server-card/issues), [Server Card WG charter](https://modelcontextprotocol.io/community/working-groups/server-card)"
 discussion: "[Discord #server-card-wg](https://discord.com/channels/1358869848138059966/1399986204405141534)"
 tags: [type/specification, venue/mcp, layer/identity, topic/discovery]
-updated: 2026-11-21
+updated: 2026-12-14
 ---
 A static JSON document that describes a remote MCP server before a client connects: its name, version, transport endpoints and supported protocol versions. The extension identifier is `io.modelcontextprotocol/server-card`. A domain advertises its cards through an [[ai-catalog]] entry of type `application/mcp-server-card+json`.
 
@@ -20,6 +20,9 @@ A static JSON document that describes a remote MCP server before a client connec
 ## Related
 - [[mcp-registry]] `server.json` is a separate schema owned by the Registry WG. It also covers locally installed packages, which a Server Card does not.
 - The Authorization IG charter places "Server identity, provenance, and trust signalling" with the Server Card and Registry efforts.
+
+## In use
+- The [[mcp-registry]] publishes a Server Card for each active remote server, inline in its experimental [AI Catalog](https://registry.modelcontextprotocol.io/.well-known/ai-catalog.json) (checked 2026-12-14).
 
 ## History
 - 2026-10-29: SEP-3392 merged, classifying ext-server-card as Beta.

@@ -2,6 +2,17 @@
 
 Changes to the cards and the explorer, newest first. Dates are when the change was made in the source repo. The site is rebuilt from it afterwards.
 
+## 2026-12-14
+
+- The [[w3c-agentic-web-wg]] card records the proposed charter's Advisory Committee review, open for public comments until 2027-01-15, and the new Agentic Web Community Group. It now says Agent Identity is a tentative deliverable with no draft.
+- The [[oidf-aauth-wg]] card records Draft 00 of the six specifications, the adoption of AAuth Bootstrap Guidance and the discussion of post-quantum minimum algorithms.
+- The [[mcp-registry]] card records the registry's experimental AI Catalog and the compromised zotero-mcp-server release of 2026-12-10. The [[ai-catalog]] and [[mcp-server-cards]] cards list the catalog under In use.
+- The [[mcp-enterprise-managed-authorization]] card records the OpenID Foundation and Gartner interoperability results, and links the IETF draft behind the Workload Authorization Grant.
+- The [[poppy]] card lists four companies that report implementing version 1.0, and the proposed Assertion Sign-In RFC.
+- The [[x402]] card records the `clearing` scheme, and the [[ucp]] card catalog recommendations and split payments across schedules.
+- Craft Sharing Protocol and Agentic Commerce Commons are on the watch list.
+- The weekly release moved from Monday to Tuesday, and its notes include entries added on the day of the previous release.
+
 ## 2026-12-08
 
 - The [[poppy]] card says Sierra and Meta are developing the protocol with industry partners, calls poppy-agent a community SDK as its README does, and links sources for its 2026-12-01 and 2026-10-09 History bullets.

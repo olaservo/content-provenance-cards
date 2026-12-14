@@ -1,9 +1,9 @@
-# Cuts an alpha pre-release each Monday when main has changed since the last one.
+# Cuts an alpha pre-release each Tuesday when main has changed since the last one.
 name: Weekly alpha release
 
 on:
   schedule:
-    - cron: '0 16 * * 1'
+    - cron: '0 22 * * 2'
   workflow_dispatch:
 
 permissions:

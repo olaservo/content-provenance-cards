@@ -88,5 +88,18 @@
   "news": "https://seamlessaccess.org/news",
   "feed": "https://seamlessaccess.org/feed",
   "note": "Federated sign-in to scholarly content. Its federated identity initiative for library e-resources names AI research tools only as a reason for the work: https://seamlessaccess.org/advancing-fed-id-charter"
+ },
+ {
+  "id": "craft-sharing-protocol",
+  "name": "Craft Sharing Protocol",
+  "news": "https://github.com/craftsharingprotocol/craftsharingprotocol/tags",
+  "feed": "https://github.com/craftsharingprotocol/craftsharingprotocol/tags.atom",
+  "note": "ServiceNow's Apache 2.0 spec for sharing lessons from real work between agents, public since 2026-12-09. Each craft carries a required provenance list of who created and revised it, which the spec says does not authenticate anyone (https://github.com/craftsharingprotocol/craftsharingprotocol/blob/main/specification/spec/data-model.md). Not a card until it is implemented or adopted beyond ServiceNow"
+ },
+ {
+  "id": "agentic-commerce-commons",
+  "name": "Agentic Commerce Commons",
+  "news": "https://agenticcommercecommons.org/media.html",
+  "note": "Not-for-profit announced 2026-12-09 for buyer and seller agents, with first standards planned for mid-January 2027. Its 2026-12-04 workshop had a news and media group (https://agenticcommercecommons.org/events.html). Not a card until it publishes a charter or spec"
  }
 ]

@@ -18,7 +18,7 @@ How the repo is laid out, how it builds, and where it is published. The steps fo
 | `.github/workflows/pr-review.md` | An agentic workflow that runs the reviewer skill on pull requests from branches in this repo and posts a comment-only review. A step before the agent runs `review/fetch-sources.mjs`, which saves the text of each page the pull request links to, so the agent can check sources without network access. |
 | `.github/workflows/feed-watch.md` | An agentic workflow run each Tuesday, see [Feed watch](#feed-watch). |
 | `review/fetch-feeds.mjs` | Fetches the feeds in `watch.json` and saves the posts newer than a date that no card cites, with each post's page text. `review/fetch-text.mjs` holds the fetch code it shares with `fetch-sources.mjs`. |
-| `.github/workflows/weekly-release.yml` | Cuts an alpha pre-release each Monday, see [Releases](#releases). `.github/release/notes.mjs` writes its notes. |
+| `.github/workflows/weekly-release.yml` | Cuts an alpha pre-release each Tuesday, see [Releases](#releases). `.github/release/notes.mjs` writes its notes. |
 | `skills/<name>/SKILL.md` | The agent skills, written by hand, see [Skills](../README.md#skills). |
 | `worker/` | A Cloudflare Worker that serves the guide to agents, see [The Worker](#the-worker). |
 | `.claude-plugin/marketplace.json` | Lists the plugin for Codex and Claude Code, see [The plugin](#the-plugin). |
@@ -65,7 +65,7 @@ The plugin's version is the newest date in the cards or the changelog, then the 
 
 ## Releases
 
-The `weekly-release` workflow runs each Monday at 16:00 UTC and can be started by hand. When `main` has changed since the last release, it builds with `--public` and creates a GitHub pre-release tagged `vYYYY-MM-DD-alpha`. The notes open with the alpha caveat, give the card count and the plugin version, and copy the changelog sections dated after the previous tag. `cards.json` and `cards.md` are attached. Releases are pre-releases while the guide is in alpha, so none shows as Latest. The plugin keeps its own version, which changes on every publish.
+The `weekly-release` workflow runs each Tuesday at 22:00 UTC, after the [feed watch](#feed-watch), and can be started by hand. When `main` has changed since the last release, it builds with `--public` and creates a GitHub pre-release tagged `vYYYY-MM-DD-alpha`. The notes open with the alpha caveat, give the card count and the plugin version, and copy the changelog entries added since the previous tag. `cards.json` and `cards.md` are attached. Releases are pre-releases while the guide is in alpha, so none shows as Latest. The plugin keeps its own version, which changes on every publish.
 
 ## Feed watch
 

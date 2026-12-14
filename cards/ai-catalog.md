@@ -8,7 +8,7 @@ contribute: "[GitHub issues](https://github.com/Agent-Card/ai-catalog/issues)"
 discussion: "[GitHub discussions](https://github.com/Agent-Card/ai-catalog/discussions)"
 meetings: "[TSC meetings](https://github.com/Agent-Card/ai-catalog/blob/main/GOVERNANCE.md#tsc-meetings)"
 tags: [type/specification, layer/provenance, layer/identity, stage/at-rest, topic/discovery]
-updated: 2026-11-21
+updated: 2026-12-14
 ---
 Catalog format for discovering agents, MCP servers and skills. A catalog is a JSON list of typed entries that a domain can serve at `/.well-known/ai-catalog.json`, and an entry can be another catalog. A four-seat Technical Steering Committee governs it, with two seats nominated by the [[mcp]] core maintainers and two by the A2A steering committee.
 
@@ -24,6 +24,9 @@ Catalog format for discovering agents, MCP servers and skills. A catalog is a JS
 
 ## Compare
 - A path parallel to the [[agent-skills-signing]]. Neither cites the other (searched 2026-11-15).
+
+## In use
+- The [[mcp-registry]] serves an experimental [catalog](https://registry.modelcontextprotocol.io/.well-known/ai-catalog.json) of its active remote servers, at `specVersion` 0.9 (checked 2026-12-14).
 
 ## History
 - 2026-11-11: Spec aligned with ADR-0028 ([PR 131](https://github.com/Agent-Card/ai-catalog/pull/131)).
