@@ -15,9 +15,26 @@ try {
   plugin = JSON.parse(execFileSync("git", ["show", "origin/plugin:plugin.json"], { encoding: "utf8" })).version;
 } catch {}
 
-// Keep the changelog sections dated after the previous release.
-const sections = changelog.split(/^(?=## \d{4}-\d{2}-\d{2})/m).slice(1)
-  .filter((s) => s.slice(3, 13) > since)
+// Each changelog line with the date of its section, such as "2026-12-14 - The card...".
+const dated = (text) => {
+  let date = "";
+  return text.split(/\r?\n/).map((line) => {
+    date = line.match(/^## (\d{4}-\d{2}-\d{2})/)?.[1] ?? date;
+    return `${date} ${line}`;
+  });
+};
+
+// Keep the sections dated on or after the previous release, without the entries it already had.
+// ui/changelog.md has the same lines as CHANGELOG.md, with the [[links]] resolved.
+const source = dated(readFileSync("CHANGELOG.md", "utf8"));
+const released = new Set(previous
+  ? dated(execFileSync("git", ["show", `${previous}:CHANGELOG.md`], { encoding: "utf8" }))
+  : []);
+const fresh = changelog.split("\n")
+  .filter((line, i) => !line.startsWith("- ") || !released.has(source[i]))
+  .join("\n");
+const sections = fresh.split(/^(?=## \d{4}-\d{2}-\d{2})/m).slice(1)
+  .filter((s) => s.slice(3, 13) >= since && /^- /m.test(s))
   .map((s) => s.replace(/^## /, "### ").trim());
 
 const out = [
