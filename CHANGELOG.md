@@ -4,8 +4,8 @@ Changes to the cards and the explorer, newest first. Dates are when the change w
 
 ## 2026-12-17
 
-- The [[c2pa]] card's line on HTML now says an external manifest is found by a `link` element with `rel="c2pa-manifest"`, and that its `type` attribute is optional. It said both the `link` and the inline `script` were identified by type.
-- The [[cawg]] card's status says no date is set for CAWG leaving DIF.
+- The [[c2pa]] card's line on HTML now says an external manifest is found by a `link` element with `rel="c2pa-manifest"`, and that a validator matches on `rel` alone. It did not mention `rel`.
+- The [[cawg]] card records DIF's report of 2026-10-21 that the decision was made for CAWG to leave DIF and take a new name. Its status says no name or date is announced.
 
 ## 2026-12-14
 
