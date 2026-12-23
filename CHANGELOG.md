@@ -2,6 +2,13 @@
 
 Changes to the cards and the explorer, newest first. Dates are when the change was made in the source repo. The site is rebuilt from it afterwards.
 
+## 2026-12-23
+
+- New card: [[dpga]], the Digital Public Goods Alliance. It covers the DPG Standard's rule that an AI system's training data be openly licensed, the access controls an open dataset may use, the DPG Defence Playbook's ratings of defences against AI scraping, and the DPGs for AI collection.
+- The [[okfn]] and [[wikimedia]] cards record their joint policy report of 2026-11-16, which asks governments to treat open knowledge systems as critical digital infrastructure. The okfn card no longer says that no source connects the two organisations.
+- The [[wikimedia]] card records that Wikipedia and Wikidata are in the DPGs for AI collection, and the Foundation's call of 2026-11-30 for attribution and financial support from AI developers. The [[croissant]] card lists the collection's criteria under In use.
+- The [[knight-georgetown-institute]] card adds its Better Access framework for researchers' access to public platform data.
+
 ## 2026-12-17
 
 - The [[c2pa]] card's line on HTML now says an external manifest is found by a `link` element with `rel="c2pa-manifest"`, and that a validator matches on `rel` alone. It did not mention `rel`.
