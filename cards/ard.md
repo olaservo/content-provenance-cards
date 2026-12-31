@@ -14,7 +14,7 @@ A way for agents to search registries for MCP servers, skills, APIs and datasets
 ## Topics
 - **Choosing tools and data**: registries index entries and answer `POST /search`. Publishers can supply representative queries to help match a request to an entry.
 - **Finding a publisher's catalog**: [ARD §5](https://agenticresourcediscovery.org/spec/) recommends `/.well-known/ai-catalog.json` for new publishers. Existing publishers can keep `/.well-known/ard.json`. Consumers using well-known discovery must check both paths.
-- **Publisher identity**: an identifier must be an absolute URI. The conventional `urn:air:<publisher>:<name>[:<kind>]` form names a publisher domain. A verifier checks that a publisher manifest's contributor matches that domain.
+- **Publisher identity**: an identifier must be an absolute URI. The conventional `urn:air:<publisher>:<name>[:<kind>]` form names a publisher domain. A verifier checks that a publisher manifest's contributor matches that domain. With an identifier such as a UUID URN, there is no publisher domain to check and ARD recognises no publisher manifest (§4.5.1).
 - **Provenance**: each contributor can supply a separate manifest in `trustManifests`, for example to attest to a build. A consumer evaluates each manifest independently. A registry can omit optional fields from search results.
 - **Usage terms**: [v1.0](https://github.com/ards-project/ard-spec/blob/main/spec/ard.md) defines no dedicated entry field for a licence or entitlement (checked 2026-12-31).
 

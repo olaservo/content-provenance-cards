@@ -6,7 +6,7 @@ Changes to the cards and the explorer, newest first. Dates are when the change w
 
 - New card on [[okf]] covers how a Markdown footnote credits a source for one claim and how a reader can check who verified the document.
 - [[ard]] now covers v1.0 and both well-known paths. The [[ai-catalog]] card explains which entry definition ARD uses.
-- The ARD and OKF cards use Banyan Search to distinguish the registry that returned a result from the sources behind a claim.
+- The ARD and OKF cards use Banyan Search to distinguish a registry address and a link to access instructions from a citation for a claim.
 
 ## 2026-12-23
 

@@ -13,7 +13,7 @@ A Markdown format for sharing knowledge about data and systems with people and A
 ## Topics
 - **Source lineage**: the optional `sources` list records what a document draws on. A source can be a URL, a file in the same bundle or a description of a collection such as all queries in a project.
 - **Credit for a claim**: a Markdown footnote such as `[^survey]` points to the source whose `id` is `survey`. The citation survives a change in the order of the sources. [Section 5.1](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md#51-provenance-sources) gives an example.
-- **Verification**: `generated` records who or what produced the content. `verified` records checks against the sources or the underlying asset. A reader can check whether the content changed after verification.
+- **Verification**: `generated` records who or what produced the content. `verified` records checks against the sources or the underlying asset. When both timestamps are present, a reader can compare the last meaningful change with the verification date.
 - **Freshness**: `stale_after` tells consumers when the information needs checking again.
 
 ## In use
