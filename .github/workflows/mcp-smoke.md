@@ -59,8 +59,9 @@ For each question:
 1. Search for and read the cards that answer it. Use `list_updates` for questions about dates and `list_unconnected` for questions about who should talk or what is not connected.
 2. Write a short answer that names the cards it relies on by their ids.
 3. For every card you name, record its `updated` date exactly as `get_card` returns it in the card's frontmatter. Call `get_card` for each card you name.
-
-4. For the four-event question, also include an `events` array of four objects shaped like `{"card":"card-id","date":"YYYY-MM-DD"}`. Use History dates from list_updates. Omit month-only entries and avoid counting the same event on two cards. Include each cited card in `cards` with its own updated date.
+4. For each comparison, put the guide's search or source-check date next to the pair in the answer text. Use the dates in `list_unconnected` or the cards' Compare sections. If the two sides have different dates, give both with their scope. If no date is given, say so. Never substitute a card's `updated` date. Describe what the guide found without inferring whether the people have spoken.
+5. For each milestone, check the wording of the dated History entry and status. Say what actually happened on that date. If an announcement describes a future step, report the announcement and keep the step in the future unless a later entry confirms it started or finished. Distinguish proposals, work in progress and releases.
+6. For the four-event question, also include an `events` array of four objects shaped like `{"card":"card-id","date":"YYYY-MM-DD"}`. Use History dates from list_updates. Omit month-only entries and avoid counting the same event on two cards. Include each cited card in `cards` with its own updated date.
 
 When all questions are answered, use the edit tool to write `smoke-answers.json` in the workspace root. It must be a JSON array with one object per question, in this shape:
 
