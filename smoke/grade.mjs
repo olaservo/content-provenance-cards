@@ -1,65 +1,92 @@
-// Scores an agent's answers to smoke/questions.json without AI.
-// Usage: node smoke/grade.mjs <answers.json>
-// answers.json is a list of { id, answer, cards: [{ id, updated }] }, one per question.
-// A question passes when the answer names at least half of its expected cards, names no card
-// for a question that expects none, or names both cards of at least one expected pair.
-// Every `updated` the agent reports must match the card in this checkout, which shows it read the cards over MCP.
+// Usage: node smoke/grade.mjs answers.json [review.json]
+// Without a review this checks retrieval evidence only. Never infer evidence from prose.
 import { readFileSync, readdirSync, appendFileSync } from "node:fs";
+import { isDeepStrictEqual } from "node:util";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const questions = JSON.parse(readFileSync(join(root, "smoke", "questions.json"), "utf8"));
-const answers = JSON.parse(readFileSync(process.argv[2], "utf8"));
-
-const updatedOf = {};
-for (const f of readdirSync(join(root, "cards")).filter((f) => f.endsWith(".md"))) {
-  const m = readFileSync(join(root, "cards", f), "utf8").match(/^updated:\s*(\S+)/m);
-  updatedOf[f.slice(0, -3)] = m ? m[1] : null;
+const json = path => JSON.parse(readFileSync(path, "utf8"));
+const questions = json(join(root, "smoke/questions.json"));
+const answers = json(process.argv[2]);
+const reviews = process.argv[3] ? json(process.argv[3]) : null;
+const cards = new Map();
+for (const file of readdirSync(join(root, "cards")).filter(f => f.endsWith(".md"))) {
+  const src = readFileSync(join(root, "cards", file), "utf8");
+  if (/^publish: false$/m.test(src)) continue;
+  const history = src.split(/^## History\s*$/m)[1]?.split(/^## /m)[0] ?? "";
+  cards.set(file.slice(0, -3), {
+    updated: src.match(/^updated:\s*(\S+)/m)?.[1],
+    dates: new Set([...history.matchAll(/^- (\d{4}-\d\d-\d\d):/gm)].map(m => m[1])),
+  });
 }
-const ids = Object.keys(updatedOf);
 
-const rows = [];
-let failed = 0, datesChecked = 0, datesWrong = [];
-for (const q of questions) {
-  const a = answers.find((x) => x.id === q.id);
+function index(rows) {
+  if (!Array.isArray(rows)) throw new Error("Expected a JSON array");
+  const byId = new Map();
+  for (const row of rows) {
+    if (!questions.some(q => q.id === row.id) || byId.has(row.id))
+      throw new Error("Unknown or duplicate question ID");
+    byId.set(row.id, row);
+  }
+  return byId;
+}
+
+function retrieval(q, a) {
+  if (typeof a?.answer !== "string" || !a.answer.trim()) return "incomplete response";
+  if (!Array.isArray(a.cards)) return "missing cards array";
   const named = new Set();
-  for (const c of a?.cards || []) {
-    if (!ids.includes(c.id)) continue;
+  for (const c of a.cards) {
+    const card = cards.get(c?.id);
+    if (!card || !card.updated || c.updated !== card.updated) return "unknown card or incorrect updated date";
     named.add(c.id);
-    datesChecked++;
-    if (c.updated !== updatedOf[c.id]) datesWrong.push(`${q.id}: ${c.id} reported ${c.updated}, card has ${updatedOf[c.id]}`);
   }
-  for (const id of ids) if (new RegExp(`\\b${id}\\b`).test(a?.answer || "")) named.add(id);
-
-  let pass, detail;
-  if (!a || !a.answer) {
-    pass = false; detail = "no answer";
-  } else if (q.pairs) {
-    const hit = q.pairs.filter(([x, y]) => named.has(x) && named.has(y));
-    pass = hit.length > 0; detail = `${hit.length} of ${q.pairs.length} pairs`;
-  } else if (q.cards.length === 0) {
-    pass = named.size === 0; detail = pass ? "named no card" : `named ${[...named].join(", ")}`;
-  } else {
-    const found = q.cards.filter((id) => named.has(id));
-    const missing = q.cards.filter((id) => !named.has(id));
-    pass = found.length >= Math.ceil(q.cards.length / 2);
-    detail = `${found.length} of ${q.cards.length} cards` + (missing.length ? `, missing ${missing.join(", ")}` : "");
+  if (q.events) {
+    const { count, since, until } = q.events;
+    if (!Array.isArray(a.events) || a.events.length !== count) return `expected ${count} events`;
+    const seen = new Set();
+    for (const e of a.events) {
+      if (!named.has(e?.card) || !cards.get(e.card).dates.has(e.date) || e.date < since || e.date > until)
+        return "missing citation or invalid History date";
+      const key = e.card + "/" + e.date;
+      if (seen.has(key)) return "duplicate card and date";
+      seen.add(key);
+    }
+    return "";
   }
-  if (!pass) failed++;
-  rows.push(`| ${pass ? "pass" : "FAIL"} | ${q.id} | ${detail} |`);
+  if (q.pairs) {
+    return q.pairs.some(([x, y]) => named.has(x) && named.has(y)) ? "" : "no expected pair";
+  }
+  if (!q.cards.length) return named.size ? "expected no cards" : "";
+  const found = q.cards.filter(id => named.has(id)).length;
+  return found >= Math.ceil(q.cards.length / 2) ? "" : `found ${found} of ${q.cards.length} expected cards`;
 }
 
-const summary = [
-  `## MCP smoke test`,
-  ``,
-  `${questions.length - failed} of ${questions.length} questions passed. ${datesChecked - datesWrong.length} of ${datesChecked} reported \`updated\` dates match the cards.`,
-  ``,
-  `| Result | Question | Detail |`,
-  `|---|---|---|`,
-  ...rows,
-  ...(datesWrong.length ? [``, `Dates that do not match:`, ``, ...datesWrong.map((d) => `- ${d}`)] : []),
-].join("\n");
-console.log(summary);
-if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, summary + "\n");
-if (failed || datesWrong.length || datesChecked === 0) process.exit(1);
+const evidence = index(answers);
+const judgments = reviews === null ? null : index(reviews);
+const lines = ["## MCP retrieval", ""];
+let failed = false;
+function report(check) {
+  const rows = questions.map(q => [q.id, check(q, evidence.get(q.id))]);
+  const misses = rows.filter(([, reason]) => reason);
+  failed ||= misses.length > 0;
+  lines.push(`${rows.length - misses.length} of ${rows.length} passed.`, "",
+    "| Result | Question | Detail |", "|---|---|---|",
+    ...rows.map(([id, reason]) => `| ${reason ? "FAIL" : "pass"} | ${id} | ${reason} |`), "");
+}
+report(retrieval);
+lines.push("## Answer quality", "");
+if (!judgments) {
+  lines.push("Pending separate review. See smoke/README.md.");
+} else {
+  report((q, a) => {
+    const review = judgments.get(q.id);
+    if (typeof a?.answer !== "string" || !a.answer.trim()) return "missing answer";
+    if (!isDeepStrictEqual(review?.response, a) || typeof review.reason !== "string" || !review.reason.trim())
+      return "missing or stale review";
+    return review.pass === true ? "" : "reviewer flagged answer";
+  });
+}
+console.log(lines.join("\n"));
+if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, lines.join("\n") + "\n");
+if (failed) process.exitCode = 1;

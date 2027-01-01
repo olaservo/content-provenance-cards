@@ -50,13 +50,14 @@ The version in `plugin/plugin.json` is the newest date in the cards or the chang
 
 ## 5. MCP smoke test
 
-1. Run `gh workflow run mcp-smoke.lock.yml --ref main`. It is the agentic workflow in `.github/workflows/mcp-smoke.md`. A Copilot agent answers `smoke/questions.json` through the Worker's MCP endpoint, and `smoke/grade.mjs` scores the answers.
-2. Find the run with `gh run list --workflow mcp-smoke.lock.yml --limit 1` and wait for it with `gh run watch <id> --exit-status`. A failure is reported, not fixed, because the publish is already live. The run summary lists each question and what it missed.
+1. Run `gh workflow run mcp-smoke.lock.yml --ref main`. It is the agentic workflow in `.github/workflows/mcp-smoke.md`. A Copilot agent answers `smoke/questions.json` through the Worker's MCP endpoint, and `smoke/grade.mjs` checks structured retrieval evidence.
+2. Find the run with `gh run list --workflow mcp-smoke.lock.yml --limit 1` and wait for it with `gh run watch <id> --exit-status`. A failure is reported, not fixed, because the publish is already live. The run summary lists retrieval results by question.
+3. Download the responses with `gh run download <id> -n smoke-responses -D <fresh-scratch-folder>`. Follow the [answer quality review](../../../smoke/README.md#answer-quality) for the exact responses from this run. Save review.json alongside smoke-answers.json and run `node smoke/grade.mjs <fresh-scratch-folder>/smoke-answers.json <fresh-scratch-folder>/review.json` on the published revision. If responses are unavailable or review is incomplete, report quality as pending. Report misses separately and keep both files with the run.
 
 ## 6. Afterwards
 
 - Run `node build.mjs` in this repo so the local explorer has the private notes again.
-- Report the two PR links, the merge commits, the Worker version, the plugin version and branch commit, the MCP smoke test result, what was verified and what was not.
+- Report the two PR links, the merge commits, the Worker version, the plugin version and branch commit, the MCP retrieval result and separate answer quality result, what was verified and what was not.
 
 ## The private-notes check
 

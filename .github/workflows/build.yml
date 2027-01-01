@@ -22,6 +22,8 @@ jobs:
             while IFS= read -r line; do echo "::error::$line"; done < warnings.txt
             exit 1
           fi
+      - name: Check smoke grading rules
+        run: node --test smoke/grade.test.mjs
       - name: Findability
         run: |
           npm ci --prefix worker --omit=dev --ignore-scripts

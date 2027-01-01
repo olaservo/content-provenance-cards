@@ -1,5 +1,5 @@
 ---
-description: Answer the smoke questions through the Worker's MCP endpoint and score the answers against smoke/questions.json.
+description: Answer the smoke questions through the Worker's MCP endpoint and check retrieval against smoke/questions.json. Answer quality is reviewed separately.
 on:
   workflow_dispatch:
 permissions:
@@ -38,7 +38,14 @@ post-steps:
     with:
       path: repo
       persist-credentials: false
-  - name: Score the answers
+  - name: Save responses for separate answer review
+    if: always()
+    uses: actions/upload-artifact@v7.0.2
+    with:
+      name: smoke-responses
+      path: smoke-answers.json
+      if-no-files-found: error
+  - name: Check retrieval evidence
     if: always()
     run: node repo/smoke/grade.mjs "$GITHUB_WORKSPACE/smoke-answers.json"
 ---
@@ -53,6 +60,8 @@ For each question:
 2. Write a short answer that names the cards it relies on by their ids.
 3. For every card you name, record its `updated` date exactly as `get_card` returns it in the card's frontmatter. Call `get_card` for each card you name.
 
+4. For the four-event question, also include an `events` array of four objects shaped like `{"card":"card-id","date":"YYYY-MM-DD"}`. Use History dates from list_updates. Omit month-only entries and avoid counting the same event on two cards. Include each cited card in `cards` with its own updated date.
+
 When all questions are answered, use the edit tool to write `smoke-answers.json` in the workspace root. It must be a JSON array with one object per question, in this shape:
 
 ```json
@@ -61,4 +70,4 @@ When all questions are answered, use the edit tool to write `smoke-answers.json`
 ]
 ```
 
-Use the question ids from `questions.json`. For a question no card covers, give an answer saying so and an empty `cards` list. A later step scores the file, so write valid JSON and nothing else in it. Then call `noop` with a one-line summary. Do not produce any other output.
+Use the question ids from `questions.json`. For a question no card covers, give an answer saying so and an empty `cards` list. A later step checks retrieval evidence, so write valid JSON and nothing else in it. Then call `noop` with a one-line summary. Do not produce any other output.
